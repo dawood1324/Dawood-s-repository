@@ -1,0 +1,4865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>30-Day Python Course</title>
+  <meta name="description" content="A self-contained 30-day interactive Python course (30 minutes a day) with in-browser Python execution, daily lessons, coding challenges, downloadable game files, and progress tracking." />
+  <meta property="og:title" content="30-Day Python Course" />
+  <meta property="og:description" content="Learn Python in 30 days with 30-minute daily lessons, live in-browser Python coding, challenges, and downloadable 2D/3D game projects." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: #FFD600;
+      color: #000000;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 48px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 1120px;
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .center-wrap {
+      min-height: calc(100vh - 70px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .box {
+      width: 100%;
+      max-width: 620px;
+      border: 3px solid #000000;
+      padding: 32px 28px;
+      background-color: #FFD600;
+      text-align: left;
+    }
+
+    .box.center {
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      color: #000000;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      color: #000000;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #000000;
+    }
+
+    p {
+      margin-bottom: 12px;
+      color: #000000;
+    }
+
+    .muted {
+      font-size: 0.92rem;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: inline-block;
+      border-bottom: 2px solid #000000;
+      padding-bottom: 2px;
+    }
+
+    label {
+      display: block;
+      font-weight: 800;
+      font-size: 0.98rem;
+      margin-bottom: 6px;
+      margin-top: 16px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea {
+      width: 100%;
+      background-color: #FFD600;
+      color: #000000;
+      border: 2px solid #000000;
+      padding: 12px 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: inherit;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    textarea:focus {
+      background-color: #FFFFFF;
+      border-width: 3px;
+      padding: 11px 13px;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #000000;
+      opacity: 0.45;
+    }
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: #000000;
+      color: #FFD600;
+      border: 2px solid #000000;
+      padding: 12px 22px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    button:hover {
+      background-color: #FFFFFF;
+      color: #000000;
+    }
+
+    button:active {
+      background-color: #000000;
+      color: #FFFFFF;
+    }
+
+    button.btn-white {
+      color: #FFFFFF;
+    }
+
+    button.btn-white:hover {
+      background-color: #FFFFFF;
+      color: #000000;
+    }
+
+    button.btn-outline {
+      background-color: #FFD600;
+      color: #000000;
+    }
+
+    button.btn-outline:hover {
+      background-color: #000000;
+      color: #FFD600;
+    }
+
+    button.btn-sm {
+      padding: 7px 12px;
+      font-size: 0.8rem;
+    }
+
+    button.btn-block {
+      width: 100%;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+      justify-content: center;
+    }
+
+    .btn-row.left {
+      justify-content: flex-start;
+    }
+
+    .error-msg {
+      margin-top: 14px;
+      border: 2px solid #000000;
+      background-color: #000000;
+      color: #FFD600;
+      padding: 10px 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .error-msg.show {
+      display: block;
+    }
+
+    .welcome-title {
+      font-size: 1.75rem;
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 18px;
+    }
+
+    .disclaimer-box {
+      border-top: 2px solid #000000;
+      border-bottom: 2px solid #000000;
+      padding: 16px 0;
+      margin: 16px 0 22px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 3px solid #000000;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    .topbar-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      border: 2px solid #000000;
+      padding: 14px 16px;
+      background-color: #FFD600;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .stat-value {
+      font-size: 1.6rem;
+      font-weight: 900;
+      margin-top: 2px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 14px;
+      border: 2px solid #000000;
+      background-color: #FFD600;
+      margin-bottom: 26px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background-color: #000000;
+      width: 0%;
+      transition: width 0.2s linear;
+    }
+
+    .week-block {
+      margin-bottom: 28px;
+    }
+
+    .week-title {
+      font-size: 1rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 2px solid #000000;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .day-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .day-card {
+      border: 2px solid #000000;
+      padding: 14px;
+      background-color: #FFD600;
+      color: #000000;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 112px;
+    }
+
+    .day-card:hover {
+      background-color: #FFFFFF;
+    }
+
+    .day-card.completed {
+      background-color: #000000;
+      color: #FFD600;
+    }
+
+    .day-card.completed:hover {
+      background-color: #FFFFFF;
+      color: #000000;
+    }
+
+    .day-card.current {
+      border-width: 4px;
+      padding: 12px;
+      background-color: #FFD600;
+    }
+
+    .day-card.current:hover {
+      background-color: #FFFFFF;
+    }
+
+    .day-card.locked {
+      border-style: dashed;
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .day-card.locked:hover {
+      background-color: #FFD600;
+    }
+
+    .day-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .day-card-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.25;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .day-card-foot {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 10px;
+      opacity: 0.85;
+    }
+
+    .inline-notice {
+      border: 2px solid #000000;
+      background-color: #000000;
+      color: #FFD600;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .inline-notice.show {
+      display: flex;
+    }
+
+    .confirm-bar {
+      border: 3px solid #000000;
+      padding: 16px;
+      margin-bottom: 20px;
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .confirm-bar.show {
+      display: flex;
+    }
+
+    .step-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 2px solid #000000;
+      margin-bottom: 24px;
+    }
+
+    .step-tab {
+      background-color: #FFD600;
+      color: #000000;
+      border: none;
+      border-right: 2px solid #000000;
+      padding: 12px 10px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .step-tab:last-child {
+      border-right: none;
+    }
+
+    .step-tab.active {
+      background-color: #000000;
+      color: #FFD600;
+    }
+
+    .step-tab:hover:not(.active) {
+      background-color: #FFFFFF;
+    }
+
+    .lesson-panel {
+      display: none;
+    }
+
+    .lesson-panel.active {
+      display: block;
+    }
+
+    .concept-box {
+      border: 3px solid #000000;
+      padding: 28px 26px;
+      background-color: #FFD600;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .concept-lines {
+      margin: 18px 0 24px;
+      border-top: 2px solid #000000;
+      padding-top: 16px;
+    }
+
+    .concept-line {
+      font-size: 1rem;
+      line-height: 1.55;
+      margin-bottom: 6px;
+      color: #000000;
+    }
+
+    .concept-line.spacer {
+      height: 8px;
+      margin-bottom: 0;
+    }
+
+    .concept-line.heading {
+      font-weight: 900;
+      margin-top: 12px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+    }
+
+    .codespace-topbar {
+      border: 3px solid #000000;
+      border-bottom: none;
+      background-color: #000000;
+      color: #FFD600;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .codespace-topic {
+      font-weight: 900;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+    }
+
+    .codespace-mode {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .codespace-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 3px solid #000000;
+    }
+
+    .pane {
+      display: flex;
+      flex-direction: column;
+      background-color: #FFD600;
+    }
+
+    .pane:first-child {
+      border-right: 3px solid #000000;
+    }
+
+    .pane-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 2px solid #000000;
+      font-weight: 900;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .pane-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .code-pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      padding: 14px;
+      overflow-x: auto;
+      white-space: pre;
+      background-color: #FFD600;
+      color: #000000;
+      flex: 1;
+      min-height: 300px;
+      max-height: 460px;
+      overflow-y: auto;
+    }
+
+    .code-editor {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      border: none;
+      border-bottom: 2px solid #000000;
+      background-color: #FFFFFF;
+      color: #000000;
+      padding: 14px;
+      min-height: 210px;
+      resize: vertical;
+      width: 100%;
+      font-weight: 600;
+    }
+
+    .code-editor:focus {
+      background-color: #FFFFFF;
+      border: none;
+      border-bottom: 2px solid #000000;
+      padding: 14px;
+    }
+
+    .practice-meta {
+      padding: 10px 14px;
+      border-bottom: 2px solid #000000;
+      font-size: 0.86rem;
+      font-weight: 700;
+      background-color: #FFD600;
+    }
+
+    .input-sim-box {
+      padding: 10px 14px;
+      border-bottom: 2px solid #000000;
+      background-color: #FFD600;
+    }
+
+    .input-sim-box label {
+      margin-top: 0;
+      margin-bottom: 4px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .input-sim-box textarea {
+      background-color: #FFFFFF;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      padding: 8px 10px;
+      min-height: 54px;
+      resize: vertical;
+    }
+
+    .input-sim-box textarea:focus {
+      padding: 7px 9px;
+    }
+
+    .run-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 2px solid #000000;
+    }
+
+    .engine-note {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .output-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      background-color: #000000;
+      color: #FFD600;
+      padding: 14px;
+      min-height: 120px;
+      max-height: 240px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      flex: 1;
+    }
+
+    .output-box.is-error {
+      color: #FFFFFF;
+    }
+
+    .check-banner {
+      padding: 10px 14px;
+      border-top: 2px solid #000000;
+      font-weight: 800;
+      font-size: 0.88rem;
+      background-color: #FFD600;
+      color: #000000;
+      display: none;
+    }
+
+    .check-banner.show {
+      display: block;
+    }
+
+    .desktop-note {
+      border: 2px solid #000000;
+      border-top: none;
+      padding: 12px 16px;
+      background-color: #FFD600;
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .desktop-note code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background-color: #000000;
+      color: #FFD600;
+      padding: 1px 6px;
+      font-size: 0.84rem;
+    }
+
+    .challenge-box {
+      border: 3px solid #000000;
+      padding: 28px 26px;
+      background-color: #FFD600;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .task-card {
+      border: 2px solid #000000;
+      padding: 16px;
+      margin: 16px 0 22px;
+      background-color: #FFD600;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .quiz-option {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: left;
+      background-color: #FFD600;
+      color: #000000;
+      border: 2px solid #000000;
+      padding: 12px 14px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .quiz-option:hover {
+      background-color: #FFFFFF;
+      color: #000000;
+    }
+
+    .quiz-option.selected-correct {
+      background-color: #000000;
+      color: #FFD600;
+    }
+
+    .quiz-option.selected-wrong {
+      background-color: #FFFFFF;
+      color: #000000;
+      border-style: dashed;
+      border-width: 3px;
+    }
+
+    .quiz-feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border: 2px solid #000000;
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    .quiz-feedback.correct {
+      background-color: #000000;
+      color: #FFD600;
+    }
+
+    .quiz-feedback.wrong {
+      background-color: #FFFFFF;
+      color: #000000;
+    }
+
+    .cert-box {
+      max-width: 820px;
+      margin: 20px auto;
+      border: 6px solid #000000;
+      padding: 40px 32px;
+      background-color: #FFD600;
+      text-align: center;
+    }
+
+    .cert-inner {
+      border: 2px solid #000000;
+      padding: 32px 24px;
+    }
+
+    .cert-name {
+      font-size: 2.3rem;
+      font-weight: 900;
+      margin: 14px 0;
+      padding: 8px 16px;
+      border-bottom: 3px solid #000000;
+      display: inline-block;
+      min-width: 240px;
+    }
+
+    .next-steps-list {
+      text-align: left;
+      max-width: 560px;
+      margin: 22px auto 0;
+      border-top: 2px solid #000000;
+      padding-top: 16px;
+    }
+
+    .next-steps-list li {
+      margin-left: 20px;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .timer-btn {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    @media (max-width: 860px) {
+      .codespace-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pane:first-child {
+        border-right: none;
+        border-bottom: 3px solid #000000;
+      }
+
+      .stats-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .step-tabs {
+        grid-template-columns: 1fr;
+      }
+
+      .step-tab {
+        border-right: none;
+        border-bottom: 2px solid #000000;
+      }
+
+      .step-tab:last-child {
+        border-bottom: none;
+      }
+
+      .box, .concept-box, .challenge-box, .cert-box {
+        padding: 22px 18px;
+      }
+
+      h1 {
+        font-size: 1.65rem;
+      }
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        background-color: #FFD600 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .cert-box {
+        margin: 0 auto;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+
+    <section id="screen-start" class="screen active">
+      <div class="center-wrap">
+        <div class="box center">
+          <div class="kicker">30 Minutes / Day</div>
+          <h1>30-DAY PYTHON COURSE</h1>
+          <p class="muted">Zero fluff. Pure Python. From your first <code>print()</code> to 2D &amp; 3D games.</p>
+
+          <form id="start-form" style="text-align: left; margin-top: 12px;" novalidate>
+            <label for="input-name">1) What is your name?</label>
+            <input type="text" id="input-name" placeholder="Type your name" autocomplete="given-name" maxlength="40" />
+
+            <label for="input-age">2) What is your age?</label>
+            <input type="number" id="input-age" placeholder="Type your age" min="5" max="120" />
+
+            <div id="start-error" class="error-msg"></div>
+
+            <div class="btn-row">
+              <button type="submit" class="btn-block">START</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-welcome" class="screen">
+      <div class="center-wrap">
+        <div class="box center">
+          <div class="welcome-title">WELCOME TO THE PYTHON COURSE 🙋‍♂️ OF 30 Days</div>
+          <div class="disclaimer-box">
+            DISCLAIMER: You need to give this app 30 minutes daily. Make sure you won't miss a single minute or important thing.
+          </div>
+          <p id="welcome-personal" style="font-weight: 700;"></p>
+          <div class="btn-row">
+            <button id="btn-welcome-continue" class="btn-block">CONTINUE</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-ready" class="screen">
+      <div class="center-wrap">
+        <div class="box center">
+          <div class="kicker">Daily Commitment</div>
+          <h1 id="ready-question">Ready to begin?</h1>
+          <p style="font-weight: 600;">30 days. 30 minutes a day. One step at a time.</p>
+          <div class="btn-row">
+            <button id="btn-start-now">START NOW</button>
+            <button id="btn-later" class="btn-outline">LATER</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-bye" class="screen">
+      <div class="center-wrap">
+        <div class="box center">
+          <h1 id="bye-message">Bye bye! See you when you're ready.</h1>
+          <p style="font-weight: 600;">Your name and progress are saved in this browser.</p>
+          <div class="btn-row">
+            <button id="btn-return">I AM READY NOW</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-dashboard" class="screen">
+      <div class="topbar">
+        <div class="topbar-left">
+          <div class="kicker">30-Day Python Course</div>
+          <h2 id="dash-greeting" style="margin-bottom: 0;">Dashboard</h2>
+        </div>
+        <div class="topbar-actions">
+          <button id="btn-continue-current">OPEN DAY 1</button>
+          <button id="btn-open-cert" style="display: none;">VIEW CERTIFICATE</button>
+          <button id="btn-reset-ask" class="btn-outline btn-sm">RESET PROGRESS</button>
+        </div>
+      </div>
+
+      <div id="reset-confirm" class="confirm-bar">
+        <span style="font-weight: 900;">Reset ALL progress, saved code, and your name? This cannot be undone.</span>
+        <div style="display: flex; gap: 8px;">
+          <button id="btn-reset-yes" class="btn-sm">YES, RESET</button>
+          <button id="btn-reset-no" class="btn-outline btn-sm">CANCEL</button>
+        </div>
+      </div>
+
+      <div id="dash-notice" class="inline-notice">
+        <span id="dash-notice-text"></span>
+        <button id="btn-dash-notice-close" class="btn-sm btn-outline" style="background:#FFD600;color:#000000;">OK</button>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-card">
+          <div class="stat-label">Completed</div>
+          <div class="stat-value" id="stat-completed">0 / 30</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Current Day Unlocked</div>
+          <div class="stat-value" id="stat-unlocked">Day 1</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Daily Streak</div>
+          <div class="stat-value" id="stat-streak">0 Days</div>
+        </div>
+      </div>
+
+      <div class="progress-bar-wrap" aria-label="Course progress">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+
+      <div id="curriculum-grid"></div>
+    </section>
+
+    <section id="screen-lesson" class="screen">
+      <div class="topbar">
+        <div class="topbar-left">
+          <div class="kicker" id="lesson-kicker">WEEK 1 — DAY 1 OF 30</div>
+          <h2 id="lesson-title" style="margin-bottom: 0;">Lesson Title</h2>
+        </div>
+        <div class="topbar-actions">
+          <button id="btn-timer" class="btn-outline btn-sm timer-btn" title="Start or pause your 30-minute daily timer">30:00 START</button>
+          <button id="btn-timer-reset" class="btn-outline btn-sm" title="Reset timer to 30:00">RESET</button>
+          <button id="btn-back-dash" class="btn-sm">DASHBOARD</button>
+        </div>
+      </div>
+
+      <div class="step-tabs" role="tablist">
+        <button class="step-tab active" data-step="intro" id="tab-intro">Step A: Learn Concept</button>
+        <button class="step-tab" data-step="code" id="tab-code">Step B: Dual Codespace</button>
+        <button class="step-tab" data-step="challenge" id="tab-challenge">Step C: Challenge &amp; Complete</button>
+      </div>
+
+      <div id="panel-intro" class="lesson-panel active">
+        <div class="concept-box">
+          <div class="kicker" id="intro-meta">30 MINUTES — BEGINNER FRIENDLY</div>
+          <h2 id="intro-heading"></h2>
+          <div class="concept-lines" id="intro-lines"></div>
+          <div class="btn-row left">
+            <button id="btn-intro-continue">CONTINUE</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-code" class="lesson-panel">
+        <div class="codespace-topbar">
+          <div class="codespace-topic" id="cs-topic">Topic</div>
+          <div class="codespace-mode" id="cs-mode">REAL PYTHON (PYODIDE)</div>
+        </div>
+        <div class="codespace-grid">
+          <div class="pane">
+            <div class="pane-head">
+              <span id="left-pane-label">Example Code</span>
+              <div class="pane-actions">
+                <button id="btn-copy-code" class="btn-sm">COPY</button>
+                <button id="btn-download-py" class="btn-sm btn-white" style="display: none;">DOWNLOAD .PY FILE</button>
+              </div>
+            </div>
+            <pre class="code-pre" id="example-code"></pre>
+          </div>
+
+          <div class="pane">
+            <div class="pane-head">
+              <span id="right-pane-label">Practice &amp; Run</span>
+              <div class="pane-actions">
+                <button id="btn-reset-code" class="btn-outline btn-sm">RESET CODE</button>
+              </div>
+            </div>
+            <div class="practice-meta" id="practice-instructions"></div>
+            <textarea id="code-editor" class="code-editor" spellcheck="false" aria-label="Python practice code editor"></textarea>
+            <div id="input-sim-wrap" class="input-sim-box" style="display: none;">
+              <label for="sim-inputs">Simulated input() values (one per line):</label>
+              <textarea id="sim-inputs" spellcheck="false" placeholder="Type inputs here, one per line"></textarea>
+            </div>
+            <div class="run-bar">
+              <button id="btn-run-code" class="btn-white">RUN / CHECK</button>
+              <span class="engine-note" id="engine-status">PYTHON ENGINE: READY ON RUN</span>
+            </div>
+            <div id="output-box" class="output-box">Output will appear here when you click RUN / CHECK.</div>
+            <div id="check-banner" class="check-banner"></div>
+          </div>
+        </div>
+        <div id="desktop-note" class="desktop-note" style="display: none;"></div>
+
+        <div class="nav-footer">
+          <button id="btn-code-back" class="btn-outline">BACK TO LESSON</button>
+          <button id="btn-code-next">GO TO CHALLENGE</button>
+        </div>
+      </div>
+
+      <div id="panel-challenge" class="lesson-panel">
+        <div class="challenge-box">
+          <div class="kicker">Step C — 5-Minute Mini Challenge</div>
+          <h2 id="challenge-heading">Quick Check</h2>
+          <div class="task-card">
+            <h3>Mini Coding Task</h3>
+            <p id="challenge-task" style="margin-bottom: 0;"></p>
+          </div>
+
+          <h3 id="quiz-question"></h3>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div class="quiz-feedback" id="quiz-feedback"></div>
+
+          <div class="nav-footer" style="margin-top: 28px; border-top: 2px solid #000000; padding-top: 20px;">
+            <button id="btn-challenge-back" class="btn-outline">BACK TO CODESPACE</button>
+            <button id="btn-complete-day" class="btn-white">MARK DAY COMPLETE &amp; NEXT DAY</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-certificate" class="screen">
+      <div class="cert-box">
+        <div class="cert-inner">
+          <div class="kicker">Official Completion Certificate</div>
+          <h1 style="font-size: 2.1rem; margin-top: 6px;">30-DAY PYTHON COURSE</h1>
+          <p style="font-weight: 700; margin-top: 12px;">This certifies that</p>
+          <div class="cert-name" id="cert-user-name">Student</div>
+          <p id="cert-details" style="font-weight: 800; font-size: 1.05rem; margin-top: 12px;"></p>
+          <p style="font-weight: 700; max-width: 580px; margin: 14px auto;">
+            You showed up for 30 minutes a day across 30 days and learned Python basics, loops, lists, functions, files, error handling, classes, 2D game physics, and 3D scene foundations.
+          </p>
+          <p id="cert-date" style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-weight: 900; margin-top: 16px;"></p>
+
+          <div class="next-steps-list">
+            <h3>Your Next Steps</h3>
+            <ol>
+              <li>Install Python on your computer from python.org and run your saved .py games.</li>
+              <li>Expand your Day 29 game with new levels, enemies, high scores, and sound effects.</li>
+              <li>Explore Pygame Community Edition (pygame-ce) for 2D or Ursina / Godot for 3D games.</li>
+              <li>Build one tiny Python project every weekend and push it to GitHub.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="btn-row no-print" style="margin-top: 24px;">
+          <button id="btn-print-cert">PRINT CERTIFICATE</button>
+          <button id="btn-cert-dash" class="btn-outline">BACK TO DASHBOARD</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js" defer></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var COURSE_DAYS = [
+        {
+          day: 1,
+          week: 1,
+          weekTitle: "Week 1 — Python Basics & Logic",
+          title: "What is Python & Printing Words",
+          topic: "Printing Words in Python",
+          isGame: false,
+          intro: [
+            "Welcome to Day 1. Today you write your very first real Python code.",
+            "What is Python?",
+            "Python is a language you use to talk to a computer.",
+            "Just like you use English to talk to a friend, you use Python to give orders to a computer.",
+            "Computers are very fast, very obedient, and not very good at guessing.",
+            "If you tell a friend 'make me tea', they understand.",
+            "A computer needs exact, step-by-step instructions.",
+            "That list of exact instructions is called a program or code.",
+            "Python was created in 1991 by Guido van Rossum.",
+            "It was named after a comedy TV show called Monty Python, not the snake.",
+            "Today Python is one of the most popular languages on Earth.",
+            "People use Python to build games, websites, phone apps, robots, and science tools.",
+            "YouTube, Instagram, and NASA all use Python.",
+            "Why do beginners love Python?",
+            "Because Python reads almost like plain English.",
+            "It avoids ugly symbols and keeps things clean and short.",
+            "## Your First Superpower: print()",
+            "The first command every Python programmer learns is print().",
+            "print() tells the computer: show this message on the screen.",
+            "Think of print() like a megaphone for your program.",
+            "Whatever you put inside the parentheses ( ) gets shown in the output.",
+            "If you want to show words (called text or a string), wrap them in quotes.",
+            "You can use double quotes \"Hello\" or single quotes 'Hello'.",
+            "Both work the exact same way in Python.",
+            "Just make sure you open and close with the same kind of quote.",
+            "Look at this line: print(\"Hello, world!\")",
+            "Python reads it, sees print, and displays: Hello, world!",
+            "Notice that Python does NOT show the quotes on the screen.",
+            "The quotes only tell Python where your words start and end.",
+            "You can stack multiple print() lines one after another.",
+            "Python always runs your lines from top to bottom, one by one.",
+            "Line 1 runs first. Then Line 2. Then Line 3.",
+            "You can also print numbers directly WITHOUT quotes: print(2026)",
+            "What happens if you forget a quote or a closing bracket?",
+            "Python stops and shows a SyntaxError. Do not be scared of errors!",
+            "An error is simply Python saying: 'I did not understand that line, please check it.'",
+            "Every expert programmer sees errors every single day.",
+            "## Comments: Notes for Humans",
+            "Any line that starts with # is called a comment.",
+            "Python completely ignores lines starting with #.",
+            "Comments are notes you write to explain what your code does.",
+            "You can even print multiple things on one line using a comma:",
+            "print(\"My score is\", 100)",
+            "Python automatically puts a space between them!",
+            "## Today's Golden Rules",
+            "1. Spelling matters: print must be all lowercase (not Print).",
+            "2. Always match your opening ( with a closing ).",
+            "3. Always match your opening quote with a closing quote.",
+            "4. Read errors calmly — they tell you the exact line number.",
+            "Take a deep breath. Click CONTINUE and run your first Python program!"
+          ],
+          exampleCode:
+`# Day 1: Printing words in Python
+print("Hello, Python!")
+print('I am starting my 30-day journey.')
+print("Line 1 runs first.")
+print("Line 2 runs second.")
+
+# You can print numbers without quotes
+print(30)
+
+# Print multiple items separated by commas
+print("Minutes per day:", 30)
+print("Total days:", 30)`,
+          starterCode:
+`# Try changing the words and adding your own print() lines!
+print("Hello, world!")
+print("I am learning Python today.")
+print("My goal is", 30, "days!")`,
+          practicePrompt: "Edit the text inside print(...) and click RUN / CHECK to execute real Python.",
+          expectedCheck: { type: "stdoutIncludesAny", values: ["hello", "python", "day"], hint: "Use print(\"...\") to print a message to the screen." },
+          task: "In the codespace, write 3 print() lines: your name, your favorite food, and one thing you want to build with Python.",
+          quiz: {
+            question: "Which line of Python code correctly prints the words Hello Friend?",
+            options: [
+              "Print(\"Hello Friend\")",
+              "print(\"Hello Friend\")",
+              "print(Hello Friend)",
+              "say(\"Hello Friend\")"
+            ],
+            answer: 1,
+            explanation: "print must be lowercase, and text (strings) must be wrapped inside quotes."
+          }
+        },
+        {
+          day: 2,
+          week: 1,
+          weekTitle: "Week 1 — Python Basics & Logic",
+          title: "Variables & Data Types",
+          topic: "Variables & Data Types",
+          isGame: false,
+          intro: [
+            "Yesterday you printed words. Today you teach Python how to remember things.",
+            "Imagine you are moving into a new room.",
+            "You put your books inside a box and write 'BOOKS' on the outside.",
+            "In Python, a variable is just a labeled box that stores information.",
+            "You create a variable using the equals sign =.",
+            "Example: player_name = \"Maya\"",
+            "The label is player_name. The value inside the box is \"Maya\".",
+            "Later, whenever you say player_name, Python opens the box and reads \"Maya\".",
+            "You can change what is inside the box anytime:",
+            "score = 0",
+            "score = 10",
+            "Now score holds 10, not 0.",
+            "## Naming Rules for Variables",
+            "Variable names cannot have spaces. Use underscores instead: high_score.",
+            "Variable names cannot start with a number (use level1, not 1level).",
+            "Keep names clear: age is much better than x.",
+            "## The 4 Basic Data Types",
+            "Every value in Python has a type.",
+            "1. String (str): Text inside quotes. Example: \"hello\", \"pizza\".",
+            "2. Integer (int): Whole numbers with no decimal. Example: 10, -5, 100.",
+            "3. Float (float): Numbers with a decimal point. Example: 3.14, 9.5, 0.25.",
+            "4. Boolean (bool): Only two possible values: True or False.",
+            "Notice True and False MUST start with capital letters.",
+            "## Checking a Variable's Type",
+            "Python has a built-in tool called type() that tells you what kind of data is in a box.",
+            "type(42) tells you it is an int.",
+            "type(\"42\") tells you it is a str because of the quotes!",
+            "That is a super important trick: 42 is a number, \"42\" is text.",
+            "You can do math on 42, not directly on \"42\".",
+            "Click CONTINUE to create variables for a game hero!"
+          ],
+          exampleCode:
+`# Day 2: Variables and the 4 basic data types
+hero_name = "Alex"      # str (string / text)
+level = 3               # int (whole number)
+health = 87.5           # float (decimal number)
+has_shield = True       # bool (True or False)
+
+print("Hero:", hero_name)
+print("Level:", level)
+print("Health:", health)
+print("Shield ready:", has_shield)
+
+# Update a variable
+level = level + 1
+print("Level up! New level:", level)
+
+# Check data types
+print(type(hero_name))
+print(type(level))
+print(type(health))
+print(type(has_shield))`,
+          starterCode:
+`# Create your own character variables below
+player_name = "Sam"
+coins = 25
+speed = 4.5
+is_alive = True
+
+print("Player:", player_name)
+print("Coins:", coins)
+print("Speed:", speed)
+print("Alive:", is_alive)
+print(type(coins))`,
+          practicePrompt: "Create at least one string, int, float, and bool variable, then print them.",
+          expectedCheck: { type: "stdoutIncludesAny", values: ["int", "str", "float", "bool", "player", "coins"], hint: "Use type(...) and print(...) to display your variables." },
+          task: "Add a variable called weapon (string) and power (float), then print both and their type().",
+          quiz: {
+            question: "What data type is the value \"100\" (with quotes) in Python?",
+            options: [
+              "Integer (int)",
+              "Float (float)",
+              "String (str)",
+              "Boolean (bool)"
+            ],
+            answer: 2,
+            explanation: "Anything wrapped in quotes is always a string (text), even if it contains digits."
+          }
+        },
+        {
+          day: 3,
+          week: 1,
+          weekTitle: "Week 1 — Python Basics & Logic",
+          title: "Getting User Input & Greeting Program",
+          topic: "User Input with input()",
+          isGame: false,
+          intro: [
+            "So far your program talks, but it never listens.",
+            "Today you learn how to ask the user a question and save their answer.",
+            "Python uses the input() command to listen to the user.",
+            "Real-life example: When an ATM asks 'Enter your PIN', it waits for you to type.",
+            "In Python, you write:",
+            "name = input(\"What is your name? \")",
+            "Python prints the question, pauses, and waits for the user to type and press Enter.",
+            "Whatever they typed gets placed inside the variable box named name.",
+            "Notice the space at the end of \"What is your name? \" — it keeps the typing neat.",
+            "## Huge Beginner Rule About input()",
+            "input() ALWAYS gives you back a string (text).",
+            "Even if the user types 15, Python receives \"15\" as text.",
+            "If you want to do math with their number, convert it using int() or float().",
+            "Example: age = int(input(\"How old are you? \"))",
+            "Now age is a real whole number, so you can calculate age + 1!",
+            "## Combining Words Together",
+            "You can combine strings with commas inside print():",
+            "print(\"Hello,\", name, \"welcome!\")",
+            "Or you can use an f-string (put the letter f right before the quotes):",
+            "print(f\"Hello, {name}! Next year you will be {age + 1}.\")",
+            "f-strings are clean, fast, and loved by Python programmers.",
+            "Curly braces { } act like windows that show the variable's value inside text.",
+            "In our browser codespace, you will see a box labeled 'Simulated input() values'.",
+            "Put one answer per line in that box so your program runs instantly without popups.",
+            "Try changing those simulated answers and watch your program respond differently!",
+            "Click CONTINUE to build your Greeting Program!"
+          ],
+          exampleCode:
+`# Day 3: User input and greeting program
+name = input("What is your name? ")
+age_text = input("How old are you? ")
+age = int(age_text)   # Convert text to whole number
+
+print(f"Nice to meet you, {name}!")
+print(f"You are {age} years old right now.")
+print(f"Next year you will be {age + 1} years old!")`,
+          starterCode:
+`# Build your own greeting program
+name = input("What is your name? ")
+city = input("Where do you live? ")
+age = int(input("How old are you? "))
+
+print(f"Hello, {name} from {city}!")
+print(f"In 10 years you will be {age + 10}.")`,
+          defaultInputs: "Jordan\nTokyo\n18",
+          usesInput: true,
+          practicePrompt: "Edit the code and the Simulated input() box below, then click RUN / CHECK.",
+          expectedCheck: { type: "stdoutMinLines", count: 2, hint: "Print at least 2 greeting lines using the user's input." },
+          task: "Ask for a favorite hobby too and include it in your final greeting sentence.",
+          quiz: {
+            question: "What data type does input(\"Enter a number: \") ALWAYS return?",
+            options: [
+              "Integer (int)",
+              "Float (float)",
+              "String (str)",
+              "Boolean (bool)"
+            ],
+            answer: 2,
+            explanation: "input() always returns a string. Use int() or float() when you need to do math."
+          }
+        },
+        {
+          day: 4,
+          week: 1,
+          weekTitle: "Week 1 — Python Basics & Logic",
+          title: "Basic Math Operators & Simple Calculator",
+          topic: "Math Operators & Calculator",
+          isGame: false,
+          intro: [
+            "Computers were invented to do math fast and accurately.",
+            "Python works like a super-powered calculator right out of the box.",
+            "Here are the 7 math operators you need to know:",
+            "1. Addition: +   (5 + 2 gives 7)",
+            "2. Subtraction: -   (5 - 2 gives 3)",
+            "3. Multiplication: *   (5 * 2 gives 10)",
+            "4. Division: /   (5 / 2 gives 2.5 — always returns a float)",
+            "5. Floor Division: //   (5 // 2 gives 2 — drops the decimal part)",
+            "6. Remainder (Modulo): %   (5 % 2 gives 1 — what is left over)",
+            "7. Power (Exponent): **   (2 ** 3 gives 8 — means 2 x 2 x 2)",
+            "## Why Is Remainder (%) Useful?",
+            "Real-life example: You have 7 cookies and 2 friends.",
+            "Each friend gets 3 cookies (7 // 2 = 3).",
+            "You have 1 cookie left over (7 % 2 = 1).",
+            "Programmers use number % 2 == 0 to check if a number is even!",
+            "## Order of Operations (PEMDAS)",
+            "Python follows normal math rules.",
+            "Parentheses ( ) run first, then powers **, then * / // %, then + -.",
+            "So 2 + 3 * 4 equals 14, NOT 20.",
+            "If you want the addition first, write (2 + 3) * 4, which equals 20.",
+            "## Useful Shortcut: round()",
+            "Decimals can get long, like 3.3333333333.",
+            "Use round(value, 2) to keep just 2 decimal places: 3.33.",
+            "## Updating Scores Easily",
+            "Instead of writing coins = coins + 5, you can write coins += 5.",
+            "The same shortcut works for -=, *=, and /=.",
+            "Click CONTINUE to build a real Python Calculator!"
+          ],
+          exampleCode:
+`# Day 4: Basic math & simple calculator
+num1 = float(input("Enter first number: "))
+num2 = float(input("Enter second number: "))
+
+print(f"{num1} + {num2} = {num1 + num2}")
+print(f"{num1} - {num2} = {num1 - num2}")
+print(f"{num1} * {num2} = {num1 * num2}")
+print(f"{num1} / {num2} = {round(num1 / num2, 2)}")
+print(f"Floor division (//): {num1 // num2}")
+print(f"Remainder (%): {num1 % num2}")
+print(f"Power (**): {num1 ** 2}")`,
+          starterCode:
+`# Simple Calculator + Tip Splitter
+a = float(input("First number: "))
+b = float(input("Second number: "))
+
+print("Sum:", a + b)
+print("Difference:", a - b)
+print("Product:", a * b)
+print("Division:", round(a / b, 2))
+print("Remainder:", a % b)`,
+          defaultInputs: "15\n4",
+          usesInput: true,
+          practicePrompt: "Change the two numbers in the Simulated input() box and test your calculator.",
+          expectedCheck: { type: "stdoutIncludesAny", values: ["sum", "difference", "product", "division", "="], hint: "Run the calculator code to print the math results." },
+          task: "Calculate the average of two numbers using (a + b) / 2 and print the result.",
+          quiz: {
+            question: "What does 10 % 3 evaluate to in Python?",
+            options: [
+              "3",
+              "3.33",
+              "1",
+              "0"
+            ],
+            answer: 2,
+            explanation: "% is the modulo (remainder) operator. 3 fits into 10 three times (9), leaving a remainder of 1."
+          }
+        },
+        {
+          day: 5,
+          week: 1,
+          weekTitle: "Week 1 — Python Basics & Logic",
+          title: "If / Else / Elif Decisions",
+          topic: "Making Decisions with if / elif / else",
+          isGame: false,
+          intro: [
+            "So far, every single line of your program runs from top to bottom.",
+            "Smart programs make decisions depending on what happens.",
+            "Real-life example: IF it is raining, take an umbrella. ELSE, wear sunglasses.",
+            "Python uses three simple keywords for decisions: if, elif, and else.",
+            "## How an if Statement Looks",
+            "temperature = 32",
+            "if temperature > 30:",
+            "    print(\"It is hot! Drink water.\")",
+            "Look closely at TWO crucial things:",
+            "1. The colon : at the end of the if line.",
+            "2. The 4 spaces at the start of the print line (called indentation).",
+            "In Python, indentation shows which lines belong INSIDE the if block.",
+            "If you forget the 4 spaces, Python shows an IndentationError.",
+            "## Adding else (The Backup Plan)",
+            "else runs whenever the if condition is False.",
+            "else never has a condition — just else:.",
+            "## Adding elif (More Choices)",
+            "elif is short for 'else if'.",
+            "You can stack as many elif lines as you need.",
+            "Python checks each condition from top to bottom.",
+            "The FIRST one that is True runs — and Python skips the rest!",
+            "Think of a game checking a player's score:",
+            "if score >= 90 -> Grade A",
+            "elif score >= 75 -> Grade B",
+            "elif score >= 50 -> Grade C",
+            "else -> Try again!",
+            "Remember: = puts a value into a box. == checks if two values are equal!",
+            "Click CONTINUE to make your programs smart!"
+          ],
+          exampleCode:
+`# Day 5: If / Elif / Else decisions
+score = int(input("Enter your exam score (0-100): "))
+
+if score >= 90:
+    print("Grade: A — Amazing work!")
+elif score >= 75:
+    print("Grade: B — Great job!")
+elif score >= 50:
+    print("Grade: C — You passed!")
+else:
+    print("Keep practicing, you will get there!")
+
+# Another quick check: even or odd
+if score % 2 == 0:
+    print("Your score is an EVEN number.")
+else:
+    print("Your score is an ODD number.")`,
+          starterCode:
+`# Try changing the age in Simulated input() to test all branches
+age = int(input("Enter your age: "))
+
+if age >= 18:
+    print("Ticket price: $15 (Adult)")
+elif age >= 12:
+    print("Ticket price: $10 (Teen)")
+else:
+    print("Ticket price: $5 (Child)")`,
+          defaultInputs: "16",
+          usesInput: true,
+          practicePrompt: "Test ages 8, 15, and 25 in the input box to see each branch run.",
+          expectedCheck: { type: "stdoutIncludesAny", values: ["ticket", "grade", "adult", "teen", "child", "price"], hint: "Use if / elif / else and run with an age value." },
+          task: "Add an extra elif branch for age >= 65 that prints 'Ticket price: $8 (Senior)'. Put it BEFORE age >= 18!",
+          quiz: {
+            question: "What symbol checks if two values are equal inside an if statement?",
+            options: [
+              "=",
+              "==",
+              ":=",
+              "==="
+            ],
+            answer: 1,
+            explanation: "A single = assigns a variable. A double == compares two values for equality."
+          }
+        },
+        {
+          day: 6,
+          week: 1,
+          weekTitle: "Week 1 — Python Basics & Logic",
+          title: "Comparison & Logical Operators",
+          topic: "Comparisons & and / or / not",
+          isGame: false,
+          intro: [
+            "Yesterday you learned if / elif / else.",
+            "Today you learn how to build stronger conditions by combining checks.",
+            "## The 6 Comparison Operators",
+            "Every comparison gives back a Boolean: True or False.",
+            "==  Equal to  (5 == 5 is True)",
+            "!=  Not equal to  (5 != 3 is True)",
+            ">   Greater than  (7 > 4 is True)",
+            "<   Less than  (2 < 9 is True)",
+            ">=  Greater than or equal to",
+            "<=  Less than or equal to",
+            "## Combining Checks: and, or, not",
+            "Real-life example: To enter a roller coaster, you must be tall enough AND old enough.",
+            "1. and — TRUE only if BOTH sides are True.",
+            "   if age >= 12 and height >= 140:",
+            "2. or — TRUE if AT LEAST ONE side is True.",
+            "   if has_ticket or is_vip:",
+            "3. not — Flips True to False, and False to True.",
+            "   if not is_banned:",
+            "## Truth Table Quick Guide",
+            "True and True  => True",
+            "True and False => False",
+            "True or False  => True",
+            "False or False => False",
+            "not True       => False",
+            "not False      => True",
+            "These 3 tiny words power almost every lock, password check, and game rule.",
+            "Example: Can the player open the boss door?",
+            "if has_key and level >= 5 and not door_locked:",
+            "Notice how clean and readable that sounds in plain English!",
+            "Click CONTINUE to code a door-lock and access checker!"
+          ],
+          exampleCode:
+`# Day 6: Comparison & Logical Operators
+age = 15
+has_ticket = True
+is_vip = False
+is_banned = False
+
+# Using AND
+if age >= 12 and has_ticket:
+    print("Welcome to the movie!")
+else:
+    print("Sorry, you cannot enter.")
+
+# Using OR
+if has_ticket or is_vip:
+    print("Gate opened!")
+
+# Using NOT
+if not is_banned:
+    print("Account is in good standing.")
+
+# Chaining all three
+if (has_ticket or is_vip) and not is_banned:
+    print("Access granted to the arena!")`,
+          starterCode:
+`# Boss Door Unlock Checker
+level = 6
+has_key = True
+is_poisoned = False
+
+if level >= 5 and has_key and not is_poisoned:
+    print("You opened the Boss Door!")
+else:
+    print("You are not ready yet.")`,
+          practicePrompt: "Change level, has_key, or is_poisoned and re-run to test True/False combinations.",
+          expectedCheck: { type: "stdoutMinLines", count: 1, hint: "Run the logic check to see whether the Boss Door opens." },
+          task: "Add a variable has_golden_pass = False and allow entry if the player has the key OR the golden pass.",
+          quiz: {
+            question: "What does (True and False) or True evaluate to?",
+            options: [
+              "True",
+              "False",
+              "Error",
+              "None"
+            ],
+            answer: 0,
+            explanation: "True and False is False. Then False or True becomes True because at least one side is True."
+          }
+        },
+        {
+          day: 7,
+          week: 1,
+          weekTitle: "Week 1 — Python Basics & Logic",
+          title: "Week 1 Mini-Project — Text Adventure / Quiz Game",
+          topic: "Week 1 Project: Text Adventure Game",
+          isGame: false,
+          intro: [
+            "Congratulations! You made it to the end of Week 1.",
+            "Today you combine EVERYTHING you learned so far into a real playable game.",
+            "You already know:",
+            "- print() to tell the story",
+            "- variables to track score, health, and player name",
+            "- input() to let the player choose what to do",
+            "- math (+=, -=) to update score and health",
+            "- if / elif / else to branch the story",
+            "- and / or / not to decide if the player wins",
+            "## How Good Text Games Are Designed",
+            "1. Greet the player by name and set the scene.",
+            "2. Start a score variable at 0.",
+            "3. Ask 2 or 3 clear questions with numbered or simple word choices.",
+            "4. Use .lower() on input so 'LEFT', 'Left', and 'left' all work!",
+            "5. Reward smart choices with points (+10) and tell the player what happened.",
+            "6. Show a final win/lose ending based on their score.",
+            "## Quick String Tip: .lower()",
+            "choice = input(\"Left or right? \").lower()",
+            "If the player types 'LEFT', .lower() turns it into 'left' automatically.",
+            "That prevents annoying bugs caused by capital letters.",
+            "## Challenge Yourself Today",
+            "Run the sample Cave Adventure first.",
+            "Then rewrite the story into your own world: space station, jungle, or mystery school.",
+            "This is your first real Python project — be proud of how far you came in 7 days!",
+            "Click CONTINUE to build and play your Week 1 game!"
+          ],
+          exampleCode:
+`# Day 7: Week 1 Mini-Project — Treasure Cave Adventure
+name = input("Explorer name: ")
+score = 0
+print(f"\\nWelcome, {name}! You stand inside the Yellow Cave.")
+
+# Choice 1
+door = input("Two tunnels ahead: left or right? ").strip().lower()
+if door == "left":
+    print("You find a glowing lantern! +10 points.")
+    score += 10
+    has_light = True
+else:
+    print("It is very dark. You stumble but keep going.")
+    has_light = False
+
+# Choice 2
+quiz = input("Stone riddle: What is 6 * 7? ").strip()
+if quiz == "42":
+    print("The stone door slides open! +15 points.")
+    score += 15
+else:
+    print("Wrong answer! The door stays heavy, but you squeeze past.")
+
+# Ending
+print(f"\\n--- FINAL SCORE: {score} ---")
+if score >= 25 and has_light:
+    print(f"LEGENDARY WIN, {name}! You found the Golden Crown!")
+elif score >= 10:
+    print(f"GOOD JOB, {name}! You escaped with treasure.")
+else:
+    print(f"Try again, {name}! Better luck next run.")`,
+          starterCode:
+`# Play or customize this Cave Adventure!
+name = input("Your name: ")
+score = 0
+print(f"Welcome, {name}! Your adventure begins.")
+
+c1 = input("Path choice (left/right): ").strip().lower()
+if c1 == "left":
+    print("You discovered a coin chest! +10")
+    score += 10
+else:
+    print("You crossed a noisy bridge safely. +5")
+    score += 5
+
+c2 = input("Bonus quiz: What keyword makes a decision? ").strip().lower()
+if c2 == "if":
+    print("Correct! +15")
+    score += 15
+else:
+    print("Close! The answer was 'if'.")
+
+print(f"Final score for {name}: {score}")`,
+          defaultInputs: "Alex\nleft\nif",
+          usesInput: true,
+          practicePrompt: "Change the 3 lines in Simulated input() to play different paths of your adventure!",
+          expectedCheck: { type: "stdoutIncludesAny", values: ["score", "welcome", "adventure", "win", "chest"], hint: "Run your adventure game to print the ending and final score." },
+          task: "Add a 3rd question to your adventure game and award +20 points for a correct answer.",
+          quiz: {
+            question: "Why is .lower() helpful right after input() in a text adventure?",
+            options: [
+              "It makes the font smaller",
+              "It converts user text to lowercase so LEFT and left both match",
+              "It converts text into a number",
+              "It deletes spaces around numbers"
+            ],
+            answer: 1,
+            explanation: ".lower() normalizes uppercase/lowercase differences so comparisons like choice == \"left\" work reliably."
+          }
+        },
+        {
+          day: 8,
+          week: 2,
+          weekTitle: "Week 2 — Loops, Lists & Functions",
+          title: "For Loops (Repeating Tasks Easily)",
+          topic: "For Loops & range()",
+          isGame: false,
+          intro: [
+            "Welcome to Week 2! This week your code becomes 10x faster.",
+            "Imagine you have to print 'Keep coding!' 100 times.",
+            "Would you type 100 print() lines? Never!",
+            "A loop tells Python: repeat these indented lines automatically.",
+            "## Your First Loop: for + range()",
+            "for i in range(5):",
+            "    print(\"Hello!\", i)",
+            "Notice TWO big things:",
+            "1. Python starts counting at 0, NOT 1.",
+            "2. range(5) produces: 0, 1, 2, 3, 4 (five numbers total — stops BEFORE 5).",
+            "## Customizing range()",
+            "range(1, 6) produces: 1, 2, 3, 4, 5 (start at 1, stop before 6).",
+            "range(0, 10, 2) produces: 0, 2, 4, 6, 8 (jump by 2 each step).",
+            "range(5, 0, -1) produces: 5, 4, 3, 2, 1 (countdown!).",
+            "## Looping Over Text",
+            "You can also loop through every letter in a word:",
+            "for letter in \"PYTHON\":",
+            "    print(letter)",
+            "## The Accumulator Pattern (Super Useful!)",
+            "Want to add up numbers 1 through 100?",
+            "total = 0",
+            "for n in range(1, 101):",
+            "    total += n",
+            "In 3 lines, Python did 100 additions in under a millisecond!",
+            "In games, loops update every enemy, draw every star, and tick every frame.",
+            "Click CONTINUE to master for loops!"
+          ],
+          exampleCode:
+`# Day 8: For loops and range()
+print("--- Count 1 to 5 ---")
+for i in range(1, 6):
+    print("Step:", i)
+
+print("--- Rocket Countdown ---")
+for sec in range(5, 0, -1):
+    print(sec)
+print("BLAST OFF!")
+
+print("--- Sum of 1 to 10 ---")
+total = 0
+for n in range(1, 11):
+    total += n
+print("Total:", total)
+
+print("--- Times Table of 4 ---")
+for n in range(1, 6):
+    print(f"4 x {n} = {4 * n}")`,
+          starterCode:
+`# Print a countdown and a times table
+for i in range(5, 0, -1):
+    print("Countdown:", i)
+print("GO!")
+
+number = 7
+for i in range(1, 6):
+    print(f"{number} x {i} = {number * i}")`,
+          practicePrompt: "Change 'number = 7' or extend range(1, 11) to print a full times table.",
+          expectedCheck: { type: "stdoutMinLines", count: 5, hint: "Use a for loop to print at least 5 lines." },
+          task: "Write a for loop that prints all even numbers from 2 to 20 using range(2, 21, 2).",
+          quiz: {
+            question: "Which numbers does range(1, 4) produce in Python?",
+            options: [
+              "1, 2, 3, 4",
+              "0, 1, 2, 3",
+              "1, 2, 3",
+              "0, 1, 2, 3, 4"
+            ],
+            answer: 2,
+            explanation: "range(start, stop) includes start (1) and stops BEFORE stop (4), producing 1, 2, 3."
+          }
+        },
+        {
+          day: 9,
+          week: 2,
+          weekTitle: "Week 2 — Loops, Lists & Functions",
+          title: "While Loops & Loop Control (break, continue)",
+          topic: "While Loops, break & continue",
+          isGame: false,
+          intro: [
+            "Yesterday's for loop repeats a known number of times.",
+            "What if you do NOT know how many times you need to repeat?",
+            "Real-life example: Keep knocking UNTIL someone opens the door.",
+            "That is a while loop! It keeps repeating as long as a condition is True.",
+            "## Basic while Loop",
+            "energy = 3",
+            "while energy > 0:",
+            "    print(\"Running... energy left:\", energy)",
+            "    energy -= 1",
+            "## Beware the Infinite Loop!",
+            "If the condition NEVER becomes False, the loop runs forever.",
+            "Always make sure something changes inside the loop (like energy -= 1).",
+            "## Two Loop Control Superpowers",
+            "1. break — Immediately STOP the whole loop and jump out.",
+            "   Great when the player finds the secret password or loses all lives!",
+            "2. continue — SKIP the rest of the current turn and jump to the next round.",
+            "   Great when you want to ignore invalid items or skip a number.",
+            "## Real-World Example: Password Attempts",
+            "while True: creates a loop that runs until you hit break.",
+            "In games, the main game loop is almost always a while running: loop!",
+            "Notice how clean and powerful that is.",
+            "Click CONTINUE to practice while, break, and continue!"
+          ],
+          exampleCode:
+`# Day 9: While loops, break & continue
+print("--- Energy Countdown ---")
+energy = 3
+while energy > 0:
+    print(f"Energy left: {energy}")
+    energy -= 1
+print("Out of energy!")
+
+print("--- Skipping 3 with continue ---")
+num = 0
+while num < 5:
+    num += 1
+    if num == 3:
+        continue
+    print("Number:", num)
+
+print("--- Password Check with break ---")
+attempts = 0
+while attempts < 3:
+    guess = input("Enter password: ")
+    attempts += 1
+    if guess == "python":
+        print("Unlocked!")
+        break
+    print("Wrong password.")`,
+          starterCode:
+`# Loop stops when the user guesses "open" or runs out of tries
+tries = 0
+while tries < 3:
+    word = input("Secret word: ").strip().lower()
+    tries += 1
+    if word == "open":
+        print(f"Door opened in {tries} tries!")
+        break
+    print("Nope, try again.")`,
+          defaultInputs: "door\nopen",
+          usesInput: true,
+          practicePrompt: "Change the guesses in Simulated input() to see break stop the loop early.",
+          expectedCheck: { type: "stdoutIncludesAny", values: ["opened", "nope", "unlocked", "energy"], hint: "Run your while loop to see break in action." },
+          task: "Write a while loop from 1 to 10 that skips printing the number 5 using continue.",
+          quiz: {
+            question: "What does the keyword break do inside a loop?",
+            options: [
+              "Pauses the loop for 1 second",
+              "Skips to the next round of the loop",
+              "Stops and exits the loop immediately",
+              "Restarts the loop from zero"
+            ],
+            answer: 2,
+            explanation: "break exits the loop immediately, whereas continue skips only the current iteration."
+          }
+        },
+        {
+          day: 10,
+          week: 2,
+          weekTitle: "Week 2 — Loops, Lists & Functions",
+          title: "Lists (Storing Collections, Indexing, Appending)",
+          topic: "Python Lists",
+          isGame: false,
+          intro: [
+            "Suppose your game player collects 20 items in a backpack.",
+            "You do not want 20 separate variables like item1, item2, item3...",
+            "You want ONE container that holds many items in order: a List!",
+            "Real-life example: A grocery list or a music playlist.",
+            "## Creating a List",
+            "Use square brackets [ ] and separate items with commas:",
+            "bag = [\"sword\", \"potion\", \"map\"]",
+            "## Indexing (Grabbing One Item)",
+            "Every item has a position number called an index.",
+            "Remember: Python ALWAYS starts counting at 0!",
+            "bag[0] is \"sword\"",
+            "bag[1] is \"potion\"",
+            "bag[2] is \"map\"",
+            "Negative shortcut: bag[-1] always grabs the LAST item (\"map\").",
+            "## Changing and Growing a List",
+            "bag.append(\"shield\")  -> adds to the end",
+            "bag.remove(\"potion\")  -> removes by name",
+            "len(bag)              -> tells you how many items are inside",
+            "## Looping Through a List",
+            "for item in bag:",
+            "    print(\"You have:\", item)",
+            "## Checking If Something Is In a List",
+            "if \"key\" in bag:",
+            "    print(\"You can unlock the gate!\")",
+            "Lists are one of the most used features in ALL of Python.",
+            "Click CONTINUE to build a hero's inventory!"
+          ],
+          exampleCode:
+`# Day 10: Lists — indexing, appending, removing, looping
+inventory = ["wooden sword", "apple", "torch"]
+
+print("First item:", inventory[0])
+print("Last item:", inventory[-1])
+print("Total items:", len(inventory))
+
+# Add and remove items
+inventory.append("golden key")
+inventory.remove("apple")
+print("Updated bag:", inventory)
+
+# Check membership
+if "golden key" in inventory:
+    print("You have the golden key!")
+
+# Loop through every item
+print("--- Backpack ---")
+for item in inventory:
+    print("-", item)`,
+          starterCode:
+`# Build your own playlist or game bag
+items = ["map", "compass", "rope"]
+items.append("lantern")
+
+print("First item:", items[0])
+print("Count:", len(items))
+for item in items:
+    print("Slot:", item)`,
+          practicePrompt: "Add 2 more items with .append() and remove 1 item with .remove().",
+          expectedCheck: { type: "stdoutIncludesAny", values: ["first", "count", "slot", "bag", "item"], hint: "Use a list and print its items." },
+          task: "Create a list of 4 favorite movies, append a 5th, and print the last movie using index [-1].",
+          quiz: {
+            question: "Given colors = [\"red\", \"blue\", \"green\"], what is colors[1]?",
+            options: [
+              "\"red\"",
+              "\"blue\"",
+              "\"green\"",
+              "IndexError"
+            ],
+            answer: 1,
+            explanation: "Lists are zero-indexed: colors[0] is \"red\", colors[1] is \"blue\", colors[2] is \"green\"."
+          }
+        },
+        {
+          day: 11,
+          week: 2,
+          weekTitle: "Week 2 — Loops, Lists & Functions",
+          title: "Tuples & Dictionaries (Player Stats)",
+          topic: "Tuples & Dictionaries",
+          isGame: false,
+          intro: [
+            "Lists are great when order matters. Today you learn two more containers!",
+            "## 1. Tuples — Locked Lists",
+            "A tuple uses round brackets ( ) instead of square brackets [ ].",
+            "Example: screen_size = (800, 600)",
+            "You read it with indexing just like a list: screen_size[0] is 800.",
+            "The difference? A tuple CANNOT be changed after you create it.",
+            "Use tuples for fixed facts: RGB colors (255, 214, 0), GPS coords, screen sizes.",
+            "## 2. Dictionaries — Labels & Values",
+            "Real-life example: A real dictionary pairs a word (key) with its meaning (value).",
+            "In Python, a dictionary uses curly braces { } with key: value pairs.",
+            "player = {",
+            "    \"name\": \"Nova\",",
+            "    \"hp\": 100,",
+            "    \"coins\": 25",
+            "}",
+            "To read a value, use its key instead of a number:",
+            "print(player[\"hp\"])  -> prints 100",
+            "To update a value:",
+            "player[\"coins\"] += 10",
+            "To add a brand-new key:",
+            "player[\"level\"] = 2",
+            "## Safe Reading with .get()",
+            "player.get(\"shield\", 0) returns 0 instead of crashing if \"shield\" is missing.",
+            "## Looping Over a Dictionary",
+            "for key, value in player.items():",
+            "    print(key, \":\", value)",
+            "Dictionaries are ideal for game characters, user profiles, and settings!",
+            "Click CONTINUE to build a player stats card!"
+          ],
+          exampleCode:
+`# Day 11: Tuples & Dictionaries
+# Tuple (cannot be changed)
+YELLOW = (255, 214, 0)
+window_size = (800, 600)
+print("Window width:", window_size[0])
+print("Yellow RGB:", YELLOW)
+
+# Dictionary (key-value pairs)
+player = {
+    "name": "Nova",
+    "hp": 100,
+    "coins": 40,
+    "alive": True
+}
+
+player["coins"] += 25       # Update existing key
+player["rank"] = "Scout"    # Add a new key
+
+print("Player name:", player["name"])
+print("Shield:", player.get("shield", "None"))
+
+print("--- ALL STATS ---")
+for key, value in player.items():
+    print(f"{key}: {value}")`,
+          starterCode:
+`# Build a player stats dictionary
+spawn_point = (10, 20)
+player = {
+    "name": "Zed",
+    "hp": 80,
+    "score": 150
+}
+player["score"] += 50
+player["level"] = 2
+
+print("Spawn:", spawn_point)
+for k, v in player.items():
+    print(f"{k} -> {v}")`,
+          practicePrompt: "Add a 'weapon' key to the player dictionary and update hp to 100.",
+          expectedCheck: { type: "stdoutIncludesAny", values: ["spawn", "score", "hp", "level", "->"], hint: "Loop through player.items() and print the stats." },
+          task: "Create a tuple named BLACK = (0, 0, 0) and print it alongside your player's name.",
+          quiz: {
+            question: "What is the main difference between a list [ ] and a tuple ( )?",
+            options: [
+              "Lists can only hold numbers",
+              "Tuples cannot be changed after creation",
+              "Lists cannot use indexing",
+              "Tuples can only hold 2 items"
+            ],
+            answer: 1,
+            explanation: "Tuples are immutable (locked), which makes them great for fixed data like RGB colors or coordinates."
+          }
+        },
+        {
+          day: 12,
+          week: 2,
+          weekTitle: "Week 2 — Loops, Lists & Functions",
+          title: "Strings Deep Dive (Slicing, Formatting, f-Strings)",
+          topic: "String Slicing & f-Strings",
+          isGame: false,
+          intro: [
+            "Every app talks with text — menus, usernames, scores, and chat messages.",
+            "Today you learn pro tricks for working with strings.",
+            "## Strings Act Like Lists of Letters",
+            "word = \"PYTHON\"",
+            "word[0] is 'P', word[-1] is 'N', len(word) is 6.",
+            "## Slicing: Cutting Out a Piece",
+            "Use [start:stop] to grab part of a string:",
+            "word[0:3] gives \"PYT\" (indices 0, 1, 2).",
+            "word[2:]  gives \"THON\" (from index 2 to the end).",
+            "word[:4]  gives \"PYTH\" (from the start up to index 4).",
+            "Fun trick: word[::-1] reverses the whole word -> \"NOHTYP\"!",
+            "## Handy String Methods",
+            ".upper()         -> ALL CAPS",
+            ".lower()         -> all lowercase",
+            ".strip()         -> removes extra spaces at start and end",
+            ".replace(a, b)   -> swaps one piece of text for another",
+            ".split(\",\")      -> splits a string into a list",
+            "## Clean Formatting with f-Strings",
+            "f-strings can even format decimals and padding!",
+            "price = 4.5",
+            "print(f\"${price:.2f}\")  -> prints $4.50",
+            "That :.2f means 'format as a float with 2 decimal places'.",
+            "You can even put math or .upper() right inside { }!",
+            "Click CONTINUE to slice and polish strings like a pro!"
+          ],
+          exampleCode:
+`# Day 12: String slicing & formatting
+word = "PYTHON COURSE"
+print("First 6 chars:", word[0:6])
+print("Last 6 chars:", word[-6:])
+print("Reversed:", word[::-1])
+
+messy = "   hello world   "
+clean = messy.strip().title()
+print("Cleaned:", clean)
+print("Replaced:", clean.replace("World", "Python"))
+
+# Splitting into a list
+tags = "code,games,fun"
+print("Split list:", tags.split(","))
+
+# Formatted f-string
+score = 98.4567
+player = "mia"
+print(f"Player {player.upper()} scored {score:.2f} points!")`,
+          starterCode:
+`# Slice, clean, and format strings
+secret = "  python power  ".strip()
+print("Upper:", secret.upper())
+print("First word:", secret[0:6])
+print("Reversed:", secret[::-1])
+
+money = 12.5
+print(f"Balance: \${money:.2f}")`,
+          practicePrompt: "Try slicing different parts of secret or changing the decimal formatting.",
+          expectedCheck: { type: "stdoutIncludesAny", values: ["upper", "first", "reversed", "balance", "python"], hint: "Run your string slicing and f-string formatting code." },
+          task: "Take a word from a variable and check if it is a palindrome (word == word[::-1]).",
+          quiz: {
+            question: "What does \"HELLO\"[::-1] return in Python?",
+            options: [
+              "\"HELLO\"",
+              "\"OLLEH\"",
+              "\"O\"",
+              "\"HELL\""
+            ],
+            answer: 1,
+            explanation: "A slice step of -1 walks through the string backwards, reversing it to \"OLLEH\"."
+          }
+        },
+        {
+          day: 13,
+          week: 2,
+          weekTitle: "Week 2 — Loops, Lists & Functions",
+          title: "Functions (Reusable Code with def)",
+          topic: "Functions with def & return",
+          isGame: false,
+          intro: [
+            "Imagine writing a recipe for pancakes.",
+            "Every Sunday you do not re-invent how pancakes work — you follow the recipe!",
+            "In Python, a function is a named recipe of code you can reuse anytime.",
+            "## Defining a Function",
+            "Use the keyword def (short for define):",
+            "def greet():",
+            "    print(\"Hello, coder!\")",
+            "To run it, you CALL it by writing its name with parentheses:",
+            "greet()",
+            "## Parameters: Giving Inputs to a Function",
+            "def greet(name):",
+            "    print(f\"Hello, {name}!\")",
+            "greet(\"Liam\")  -> Hello, Liam!",
+            "greet(\"Sara\")  -> Hello, Sara!",
+            "## return: Getting an Answer Back",
+            "print() only shows text on screen.",
+            "return hands a value back to the code that called the function!",
+            "def add(a, b):",
+            "    return a + b",
+            "result = add(10, 5)  -> result now holds 15",
+            "## Default Parameter Values",
+            "def power_up(score, bonus=10):",
+            "    return score + bonus",
+            "If you skip bonus, Python automatically uses 10.",
+            "## Why Functions Matter",
+            "They keep code short, organized, easy to fix, and reusable in games.",
+            "Click CONTINUE to build your own Python functions!"
+          ],
+          exampleCode:
+`# Day 13: Functions with def and return
+def greet(name):
+    print(f"Welcome back, {name}!")
+
+def add(a, b):
+    return a + b
+
+def apply_bonus(score, bonus=10):
+    return score + bonus
+
+def is_passing(grade):
+    return grade >= 50
+
+# Calling the functions
+greet("Kai")
+total = add(18, 24)
+print("Sum:", total)
+print("With default bonus:", apply_bonus(100))
+print("With custom bonus:", apply_bonus(100, 50))
+print("Passed with 72?", is_passing(72))`,
+          starterCode:
+`# Write and call reusable functions
+def damage_calc(base, crit=False):
+    if crit:
+        return base * 2
+    return base
+
+print("Normal hit:", damage_calc(15))
+print("Critical hit:", damage_calc(15, True))
+
+def greet_player(name, level):
+    return f"{name} (Lv.{level}) entered the game!"
+
+print(greet_player("Rin", 4))`,
+          practicePrompt: "Call damage_calc with different numbers or write your own function.",
+          expectedCheck: { type: "stdoutMinLines", count: 2, hint: "Define and call a function, then print its returned value." },
+          task: "Write a function called area(width, height) that returns width * height and print area(8, 5).",
+          quiz: {
+            question: "What keyword sends a calculated value back from a function?",
+            options: [
+              "give",
+              "send",
+              "return",
+              "output"
+            ],
+            answer: 2,
+            explanation: "return hands a value back to the caller so you can store it in a variable or reuse it."
+          }
+        },
+        {
+          day: 14,
+          week: 2,
+          weekTitle: "Week 2 — Loops, Lists & Functions",
+          title: "Week 2 Mini-Project — Number Guessing & Score Tracker",
+          topic: "Week 2 Project: Number Guessing Game",
+          isGame: false,
+          intro: [
+            "You made it halfway through the course! Day 14 already!",
+            "Today you combine Week 2 skills into a real Number Guessing & Score Tracker game.",
+            "Skills combined today:",
+            "- Functions (def) to keep the game neat",
+            "- While loops and break to keep guessing until you win",
+            "- Lists to record every guess the player made",
+            "- Dictionaries to track player stats (wins, best tries)",
+            "- Random numbers with import random (sneak peek of Day 16!)",
+            "## How the Game Works",
+            "1. Python picks a secret number between 1 and 20.",
+            "2. You loop while the player still has attempts left.",
+            "3. Each guess is saved into a list called guesses.",
+            "4. Python gives hints: 'Too low!' or 'Too high!'.",
+            "5. If correct, break out and calculate points = (max_tries - tries + 1) * 10.",
+            "6. Print all guesses and the final score card.",
+            "## Design Tip: Keep It Modular",
+            "Put the guessing round inside a function called play_round().",
+            "That way you can replay it as many times as you like.",
+            "Give the default secret number or random number a spin in the codespace!",
+            "Click CONTINUE to play your Week 2 game!"
+          ],
+          exampleCode:
+`# Day 14: Week 2 Mini-Project — Number Guessing & Score Tracker
+import random
+
+def play_round(secret=None):
+    if secret is None:
+        secret = random.randint(1, 20)
+    guesses = []
+    max_tries = 5
+    print("I picked a number between 1 and 20!")
+
+    while len(guesses) < max_tries:
+        guess = int(input("Your guess: "))
+        guesses.append(guess)
+
+        if guess == secret:
+            score = (max_tries - len(guesses) + 1) * 10
+            print(f"YOU GOT IT! The number was {secret}.")
+            return {"won": True, "score": score, "guesses": guesses}
+        elif guess < secret:
+            print("Too low!")
+        else:
+            print("Too high!")
+
+    print(f"Out of tries! The number was {secret}.")
+    return {"won": False, "score": 0, "guesses": guesses}
+
+stats = play_round(14)
+print("--- SCORE TRACKER ---")
+print("Won:", stats["won"])
+print("Points:", stats["score"])
+print("Your guesses:", stats["guesses"])`,
+          starterCode:
+`# Play the Number Guessing Game (secret set to 12 for easy testing)
+def play_round(secret):
+    guesses = []
+    while len(guesses) < 5:
+        g = int(input("Guess (1-20): "))
+        guesses.append(g)
+        if g == secret:
+            points = (6 - len(guesses)) * 10
+            print(f"WIN in {len(guesses)} tries! Points: {points}")
+            print("Guesses:", guesses)
+            return
+        elif g < secret:
+            print("Too low!")
+        else:
+            print("Too high!")
+    print(f"Game over! Secret was {secret}. Guesses: {guesses}")
+
+play_round(12)`,
+          defaultInputs: "8\n15\n12",
+          usesInput: true,
+          practicePrompt: "Try changing the guesses in the Simulated input() box to test win and lose paths.",
+          expectedCheck: { type: "stdoutIncludesAny", values: ["win", "game over", "too low", "too high", "guesses"], hint: "Run your guessing game to track guesses and show hints." },
+          task: "Track whether the player's guesses list has more than 3 guesses and print a bonus message if they won in 3 tries or fewer.",
+          quiz: {
+            question: "Which Python tool lets us store every guess the player typed in order?",
+            options: [
+              "A Boolean",
+              "A List",
+              "A float",
+              "An if statement"
+            ],
+            answer: 1,
+            explanation: "A list keeps items in order and lets you add each new guess with .append()."
+          }
+        },
+        {
+          day: 15,
+          week: 3,
+          weekTitle: "Week 3 — Files, Errors & 2D Game Foundations",
+          title: "Error Handling (try / except)",
+          topic: "Safe Apps with try / except",
+          isGame: false,
+          intro: [
+            "Welcome to Week 3! Now we start thinking like real software builders.",
+            "What happens if your program asks for an age and the user types 'banana'?",
+            "int('banana') causes a ValueError and CRASHES your entire app!",
+            "Real apps do not crash on silly mistakes — they catch errors gracefully.",
+            "## The try / except Safety Net",
+            "try:",
+            "    age = int(input(\"Enter age: \"))",
+            "except ValueError:",
+            "    print(\"Please type a whole number!\")",
+            "Python tries the risky code inside try.",
+            "If it works, except is skipped.",
+            "If it crashes with a ValueError, Python jumps safely to except instead of dying!",
+            "## Common Error Types",
+            "ValueError        -> int(\"abc\") cannot convert text to number",
+            "ZeroDivisionError -> 10 / 0 cannot divide by zero",
+            "KeyError          -> reading a dictionary key that does not exist",
+            "IndexError        -> grabbing list[99] when list only has 3 items",
+            "## Adding else and finally",
+            "else runs ONLY if no error happened.",
+            "finally ALWAYS runs at the end — great for cleanup or goodbye messages.",
+            "Tip: Catch specific errors (like ValueError) rather than hiding everything blindly.",
+            "Click CONTINUE to armor-plate your programs!"
+          ],
+          exampleCode:
+`# Day 15: Error handling with try / except
+def safe_divide(a_text, b_text):
+    try:
+        a = float(a_text)
+        b = float(b_text)
+        result = a / b
+    except ValueError:
+        print("Error: Please enter valid numbers.")
+    except ZeroDivisionError:
+        print("Error: You cannot divide by zero!")
+    else:
+        print(f"{a} / {b} = {round(result, 2)}")
+    finally:
+        print("--- Check complete ---")
+
+safe_divide("10", "2")
+safe_divide("10", "0")
+safe_divide("hello", "5")`,
+          starterCode:
+`# Test invalid input safely without crashing!
+text_num = input("Enter a number to divide 100 by: ")
+try:
+    n = float(text_num)
+    print("Result:", round(100 / n, 2))
+except ValueError:
+    print("That is not a number! Please type digits.")
+except ZeroDivisionError:
+    print("Cannot divide 100 by zero!")`,
+          defaultInputs: "zero",
+          usesInput: true,
+          practicePrompt: "Test 'zero', '0', and '4' in Simulated input() to see each branch work cleanly.",
+          expectedCheck: { type: "stdoutMinLines", count: 1, hint: "Run your try/except code and verify it does not crash." },
+          task: "Wrap a list lookup items[5] in try / except IndexError and print a friendly error message.",
+          quiz: {
+            question: "Which error happens when you run 10 / 0 in Python?",
+            options: [
+              "ValueError",
+              "ZeroDivisionError",
+              "SyntaxError",
+              "IndexError"
+            ],
+            answer: 1,
+            explanation: "Dividing any number by zero raises a ZeroDivisionError."
+          }
+        },
+        {
+          day: 16,
+          week: 3,
+          weekTitle: "Week 3 — Files, Errors & 2D Game Foundations",
+          title: "Modules & Importing (random, time, math)",
+          topic: "Importing Modules",
+          isGame: false,
+          intro: [
+            "You do not need to build every tool from scratch.",
+            "Python comes with a huge toolbox called the Standard Library.",
+            "Each tool file in that library is called a module.",
+            "You unlock a module using the import keyword at the top of your file.",
+            "## 3 Essential Modules for Games & Apps",
+            "1. random — Dice rolls, loot drops, shuffling cards, enemy spawns.",
+            "   random.randint(1, 6)    -> random whole number 1 to 6",
+            "   random.choice(my_list)  -> picks one random item",
+            "   random.shuffle(my_list) -> mixes up a list in place",
+            "2. math — Geometry, distances, square roots, rounding up/down.",
+            "   math.sqrt(25)  -> 5.0 (super useful for 2D/3D distances!)",
+            "   math.floor(3.9)-> 3   math.ceil(3.1) -> 4",
+            "   math.pi        -> 3.14159265...",
+            "3. time — Timers, cooldowns, measuring how fast code runs.",
+            "   time.time()    -> current timestamp in seconds",
+            "   time.sleep(1)  -> pause for 1 second",
+            "## Two Ways to Import",
+            "import math             -> call math.sqrt(9)",
+            "from math import sqrt   -> call sqrt(9) directly",
+            "Using import makes your code shorter AND way more powerful.",
+            "Click CONTINUE to roll dice and measure distance!"
+          ],
+          exampleCode:
+`# Day 16: Modules — random, math, time
+import random
+import math
+import time
+
+# 1. random
+dice = random.randint(1, 6)
+loot = random.choice(["coin", "potion", "gem", "shield"])
+print(f"Dice roll: {dice} | Loot drop: {loot}")
+
+# 2. math
+dx = 3
+dy = 4
+distance = math.sqrt(dx**2 + dy**2)
+print(f"Distance from (0,0) to (3,4): {distance}")
+print("Pi rounded:", round(math.pi, 4))
+
+# 3. time (measure how fast a loop runs)
+start = time.time()
+total = sum(range(10000))
+elapsed = time.time() - start
+print(f"Summed 10,000 numbers ({total}) in {elapsed:.5f} sec")`,
+          starterCode:
+`# Combine random and math!
+import random
+import math
+
+rolls = []
+for i in range(5):
+    rolls.append(random.randint(1, 6))
+print("5 dice rolls:", rolls)
+
+loot = ["gold", "sword", "apple", "ring"]
+print("Random loot:", random.choice(loot))
+print("Square root of 64:", math.sqrt(64))`,
+          practicePrompt: "Click RUN / CHECK multiple times to see new random rolls and loot each run!",
+          expectedCheck: { type: "stdoutIncludesAny", values: ["dice", "loot", "square", "roll"], hint: "Import random and math, then print your results." },
+          task: "Use random.randint(1, 100) to generate a secret crit chance and print whether it is >= 80.",
+          quiz: {
+            question: "Which function picks ONE random item from a list called enemies?",
+            options: [
+              "random.randint(enemies)",
+              "random.choice(enemies)",
+              "math.pick(enemies)",
+              "time.select(enemies)"
+            ],
+            answer: 1,
+            explanation: "random.choice(list) returns one randomly selected element from any non-empty list."
+          }
+        },
+        {
+          day: 17,
+          week: 3,
+          weekTitle: "Week 3 — Files, Errors & 2D Game Foundations",
+          title: "Reading & Saving Files (High Scores)",
+          topic: "Saving High Scores to Files",
+          isGame: false,
+          intro: [
+            "Variables vanish the moment your program closes.",
+            "If your game has a high score, you want it saved forever!",
+            "How? Write it into a file on disk using Python's open().",
+            "## The Safe Way: with open(...)",
+            "with open(\"highscore.txt\", \"w\") as file:",
+            "    file.write(\"1500\")",
+            "The 'with' keyword automatically closes the file when you are done.",
+            "That prevents lost or corrupted data!",
+            "## The 3 File Modes",
+            "\"w\" -> Write (creates file, or overwrites old content)",
+            "\"a\" -> Append (adds new lines to the end without deleting old ones)",
+            "\"r\" -> Read (opens an existing file to read its content)",
+            "## Reading a File Back",
+            "with open(\"highscore.txt\", \"r\") as file:",
+            "    content = file.read()",
+            "## Saving Structured Data with json",
+            "Dictionaries and lists save cleanly as JSON files!",
+            "import json",
+            "json.dump(stats, file)   -> saves dictionary",
+            "json.load(file)          -> reads dictionary back",
+            "Even better: our browser Python engine (Pyodide) has a real virtual filesystem!",
+            "So open(), write(), read(), and json all work RIGHT HERE inside this page.",
+            "Click CONTINUE to save and load a real high score file!"
+          ],
+          exampleCode:
+`# Day 17: Reading & Saving Files (High Score)
+import json
+
+# 1. Save a plain text high score
+with open("highscore.txt", "w") as f:
+    f.write("1250")
+
+# 2. Read it back
+with open("highscore.txt", "r") as f:
+    saved_score = int(f.read().strip())
+print("Loaded high score:", saved_score)
+
+# 3. Append a score log line
+with open("log.txt", "a") as f:
+    f.write("Player Mia scored 1250\\n")
+
+# 4. Save a full dictionary using JSON
+save_data = {"player": "Mia", "best_score": saved_score, "level": 5}
+with open("save.json", "w") as f:
+    json.dump(save_data, f)
+
+with open("save.json", "r") as f:
+    loaded = json.load(f)
+print("Loaded JSON save:", loaded)`,
+          starterCode:
+`# Save and load a high score file inside Python!
+score = 980
+filename = "my_highscore.txt"
+
+with open(filename, "w") as f:
+    f.write(str(score))
+
+with open(filename, "r") as f:
+    best = int(f.read())
+
+new_score = 1340
+if new_score > best:
+    best = new_score
+    with open(filename, "w") as f:
+        f.write(str(best))
+    print("NEW RECORD SAVED!")
+
+print("Current high score:", best)`,
+          practicePrompt: "Change new_score above and below score to test saving a new record.",
+          expectedCheck: { type: "stdoutIncludesAny", values: ["high score", "record", "saved", "loaded"], hint: "Use open() with 'w' and 'r' to save and read your file." },
+          task: "Append a second line to log.txt using mode 'a' and read the full file back to print it.",
+          quiz: {
+            question: "Which open() mode adds new text to the END of a file without erasing existing text?",
+            options: [
+              "\"r\"",
+              "\"w\"",
+              "\"a\"",
+              "\"x\""
+            ],
+            answer: 2,
+            explanation: "\"a\" stands for append — it keeps everything already in the file and writes at the end."
+          }
+        },
+        {
+          day: 18,
+          week: 3,
+          weekTitle: "Week 3 — Files, Errors & 2D Game Foundations",
+          title: "Object-Oriented Basics (Classes & Objects)",
+          topic: "Classes & Objects: Player & Enemy",
+          isGame: true,
+          filename: "day18_classes_player_enemy.py",
+          desktopNote: "This is pure Python — download and run it anywhere with: <code>python day18_classes_player_enemy.py</code>",
+          intro: [
+            "Up to now we built variables, lists, and functions separately.",
+            "Now imagine building a game with 1 player and 20 enemies.",
+            "Every enemy needs health, position, damage, and a move() action.",
+            "A Class is a blueprint for creating objects (like a cookie cutter).",
+            "An Object is one real item built from that blueprint (like a cookie).",
+            "## Your First Class",
+            "class Player:",
+            "    def __init__(self, name, hp):",
+            "        self.name = name",
+            "        self.hp = hp",
+            "## What Is __init__ and self?",
+            "__init__ runs automatically whenever you create a new object.",
+            "self simply means 'THIS specific object'.",
+            "When you make hero = Player(\"Aria\", 100), self IS hero.",
+            "When you make goblin = Enemy(\"Goblin\", 40), self IS goblin.",
+            "## Methods: Actions Inside a Class",
+            "A function inside a class is called a method.",
+            "Example: def take_damage(self, amount): self.hp -= amount",
+            "Now every enemy can take damage with one clean line: goblin.take_damage(15).",
+            "Starting today, Days 18–30 give you a full downloadable .py file on the left!",
+            "You can also run the live simulation on the right directly in your browser.",
+            "Click CONTINUE to create Player and Enemy classes!"
+          ],
+          exampleCode:
+`# Day 18: Object-Oriented Basics — Player & Enemy
+class Character:
+    def __init__(self, name, hp, attack):
+        self.name = name
+        self.hp = hp
+        self.attack = attack
+
+    def is_alive(self):
+        return self.hp > 0
+
+    def take_damage(self, amount):
+        self.hp = max(0, self.hp - amount)
+        print(f"{self.name} takes {amount} dmg! HP left: {self.hp}")
+
+    def hit(self, other):
+        print(f"{self.name} attacks {other.name}!")
+        other.take_damage(self.attack)
+
+
+class Player(Character):
+    def heal(self, amount):
+        self.hp += amount
+        print(f"{self.name} heals +{amount}. HP: {self.hp}")
+
+
+if __name__ == "__main__":
+    hero = Player("Aria", 100, 22)
+    slime = Character("Green Slime", 50, 12)
+
+    round_num = 1
+    while hero.is_alive() and slime.is_alive():
+        print(f"\\n--- Turn {round_num} ---")
+        hero.hit(slime)
+        if slime.is_alive():
+            slime.hit(hero)
+        round_num += 1
+
+    print("\\nWinner:", hero.name if hero.is_alive() else slime.name)`,
+          starterCode:
+`# Live browser test for Player & Enemy classes
+class Fighter:
+    def __init__(self, name, hp, atk):
+        self.name = name
+        self.hp = hp
+        self.atk = atk
+
+    def attack(self, target):
+        target.hp = max(0, target.hp - self.atk)
+        print(f"{self.name} hits {target.name} for {self.atk} -> HP: {target.hp}")
+
+hero = Fighter("Aria", 100, 25)
+enemy = Fighter("Goblin", 60, 10)
+
+hero.attack(enemy)
+enemy.attack(hero)
+hero.attack(enemy)
+hero.attack(enemy)`,
+          practicePrompt: "Browser simulation runs pure Python! Download the full .py file on the left to save it.",
+          expectedCheck: { type: "stdoutIncludesAny", values: ["hits", "hp", "aria", "goblin"], hint: "Run the Player vs Enemy class simulation." },
+          task: "Add a potion method def heal(self, amount): to Fighter and heal the hero once during the fight.",
+          quiz: {
+            question: "What does self represent inside a class method?",
+            options: [
+              "The Python version",
+              "The specific object calling the method",
+              "The parent folder name",
+              "A global constant"
+            ],
+            answer: 1,
+            explanation: "self refers to the specific instance (object) being created or modified by the method."
+          }
+        },
+        {
+          day: 19,
+          week: 3,
+          weekTitle: "Week 3 — Files, Errors & 2D Game Foundations",
+          title: "Intro to 2D Game Thinking (Game Loop, FPS, x & y)",
+          topic: "2D Game Loop, FPS & Coordinates",
+          isGame: true,
+          filename: "day19_pygame_window_loop.py",
+          desktopNote: "Run on your computer: <code>pip install pygame</code> then <code>python day19_pygame_window_loop.py</code>",
+          intro: [
+            "Every 2D video game — from Pong to Mario to Hollow Knight — uses 3 big ideas.",
+            "## Idea 1: The Game Loop",
+            "A normal program runs once and quits.",
+            "A game loops 60 times every second until you close the window!",
+            "Inside every single loop pass (called a frame), the game does 3 things:",
+            "1. INPUT  -> Check if keys are pressed or window close was clicked.",
+            "2. UPDATE -> Move the player, enemies, bullets, and update timers.",
+            "3. DRAW   -> Clear the screen and paint everything in its new position.",
+            "## Idea 2: FPS (Frames Per Second)",
+            "60 FPS means the game redraws the screen 60 times per second.",
+            "That tricks your eyes into seeing smooth movement, just like a flipbook!",
+            "In Pygame, clock.tick(60) locks the game to a steady 60 FPS.",
+            "## Idea 3: 2D Coordinates (x, y)",
+            "A game screen is a grid of tiny dots called pixels.",
+            "(0, 0) is the TOP-LEFT corner (different from school math!).",
+            "x increases going RIGHT.  (x += 5 moves right)",
+            "y increases going DOWN.   (y += 5 moves down!)",
+            "For an 800 x 600 window, the center is roughly (400, 300).",
+            "Download the full Pygame starter window on the left, and simulate 5 frames on the right!",
+            "Click CONTINUE to see a real 2D game loop!"
+          ],
+          exampleCode:
+`# Day 19: First Pygame Window & Game Loop
+# Install once: pip install pygame
+import pygame
+import sys
+
+pygame.init()
+WIDTH, HEIGHT = 800, 600
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption("Day 19 - My First 2D Window")
+clock = pygame.time.Clock()
+
+YELLOW = (255, 214, 0)
+BLACK = (0, 0, 0)
+
+# Player starting position (center of screen)
+player_x = WIDTH // 2
+player_y = HEIGHT // 2
+
+running = True
+while running:
+    # 1. INPUT
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+    # 2. UPDATE (keep game running smoothly at 60 FPS)
+    clock.tick(60)
+
+    # 3. DRAW
+    screen.fill(YELLOW)
+    pygame.draw.rect(screen, BLACK, (player_x - 25, player_y - 25, 50, 50))
+    pygame.display.flip()
+
+pygame.quit()
+sys.exit()`,
+          starterCode:
+`# Browser Frame Simulator: watch (x, y) move over 5 frames at 60 FPS
+x, y = 400, 300
+speed_x = 5
+speed_y = -2   # negative y moves UP!
+
+for frame in range(1, 6):
+    x += speed_x
+    y += speed_y
+    print(f"Frame {frame} -> Player at (x={x}, y={y})")`,
+          practicePrompt: "Browser preview simulates 5 game-loop frames. Download the full Pygame file on the left!",
+          expectedCheck: { type: "stdoutIncludesAny", values: ["frame", "player", "x="], hint: "Run the frame simulator to trace (x, y) updates." },
+          task: "Change speed_y to +4 so the player moves DOWN instead of up, and simulate 10 frames.",
+          quiz: {
+            question: "In Pygame, where is the coordinate (0, 0)?",
+            options: [
+              "Bottom-left corner",
+              "Center of the window",
+              "Top-left corner",
+              "Top-right corner"
+            ],
+            answer: 2,
+            explanation: "Screen coordinates start at (0, 0) in the top-left corner. x grows right and y grows down."
+          }
+        },
+        {
+          day: 20,
+          week: 3,
+          weekTitle: "Week 3 — Files, Errors & 2D Game Foundations",
+          title: "Drawing Shapes, Colors & Player Movement",
+          topic: "Shapes, Colors & Arrow Key Movement",
+          isGame: true,
+          filename: "day20_shapes_movement.py",
+          desktopNote: "Run on your computer: <code>pip install pygame</code> then <code>python day20_shapes_movement.py</code>",
+          intro: [
+            "Yesterday you opened a 2D window and learned the game loop.",
+            "Today you paint shapes and move your player with the keyboard!",
+            "## Colors Use RGB Tuples",
+            "Every screen pixel mixes Red, Green, and Blue (0 to 255 each).",
+            "BLACK  = (0, 0, 0)",
+            "WHITE  = (255, 255, 255)",
+            "YELLOW = (255, 214, 0)",
+            "RED    = (255, 0, 0)",
+            "## Drawing Basic Shapes in Pygame",
+            "Rectangle: pygame.draw.rect(screen, color, (x, y, width, height))",
+            "Circle:    pygame.draw.circle(screen, color, (center_x, center_y), radius)",
+            "Line:      pygame.draw.line(screen, color, (x1, y1), (x2, y2), width)",
+            "## Smooth Keyboard Movement",
+            "keys = pygame.key.get_pressed()",
+            "if keys[pygame.K_LEFT]:  player.x -= speed",
+            "if keys[pygame.K_RIGHT]: player.x += speed",
+            "if keys[pygame.K_UP]:    player.y -= speed",
+            "if keys[pygame.K_DOWN]:  player.y += speed",
+            "## Keeping the Player Inside the Screen (Clamping)",
+            "Without walls, the player can walk right off the screen and vanish!",
+            "Use max() and min() to clamp player.x between 0 and WIDTH - size.",
+            "Example: x = max(0, min(WIDTH - size, x))",
+            "That one line keeps your hero locked inside the arena forever!",
+            "Click CONTINUE to try shapes, movement, and clamping!"
+          ],
+          exampleCode:
+`# Day 20: Drawing Shapes, Colors & Player Movement
+# Install once: pip install pygame
+import pygame
+import sys
+
+pygame.init()
+WIDTH, HEIGHT = 800, 600
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption("Day 20 - Move the Box!")
+clock = pygame.time.Clock()
+
+YELLOW = (255, 214, 0)
+BLACK = (0, 0, 0)
+WHITE = (255, 255, 255)
+
+player = pygame.Rect(375, 275, 50, 50)
+speed = 6
+
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+    # Read held keys for smooth motion
+    keys = pygame.key.get_pressed()
+    if keys[pygame.K_LEFT] or keys[pygame.K_a]:
+        player.x -= speed
+    if keys[pygame.K_RIGHT] or keys[pygame.K_d]:
+        player.x += speed
+    if keys[pygame.K_UP] or keys[pygame.K_w]:
+        player.y -= speed
+    if keys[pygame.K_DOWN] or keys[pygame.K_s]:
+        player.y += speed
+
+    # Clamp inside screen borders
+    player.x = max(0, min(WIDTH - player.width, player.x))
+    player.y = max(0, min(HEIGHT - player.height, player.y))
+
+    # Draw
+    screen.fill(YELLOW)
+    pygame.draw.circle(screen, WHITE, (120, 120), 40)
+    pygame.draw.line(screen, BLACK, (0, HEIGHT - 40), (WIDTH, HEIGHT - 40), 4)
+    pygame.draw.rect(screen, BLACK, player)
+    pygame.display.flip()
+    clock.tick(60)
+
+pygame.quit()
+sys.exit()`,
+          starterCode:
+`# Browser Movement & Boundary Clamp Simulator
+WIDTH = 800
+player_size = 50
+x = 740
+speed = 30
+
+moves = ["RIGHT", "RIGHT", "LEFT", "LEFT"]
+for m in moves:
+    if m == "RIGHT":
+        x += speed
+    elif m == "LEFT":
+        x -= speed
+    # Keep inside window!
+    x = max(0, min(WIDTH - player_size, x))
+    print(f"Move {m} -> clamped x = {x}")`,
+          practicePrompt: "Test boundary clamping in the browser, then download the full Pygame movement script.",
+          expectedCheck: { type: "stdoutIncludesAny", values: ["clamped", "move", "x ="], hint: "Run the clamping simulation to verify x never goes above 750." },
+          task: "Add a 'RIGHT' move past 800 and verify x stops cleanly at 750 (WIDTH - player_size).",
+          quiz: {
+            question: "Which RGB tuple represents pure BLACK?",
+            options: [
+              "(255, 255, 255)",
+              "(0, 0, 0)",
+              "(255, 0, 0)",
+              "(100, 100, 100)"
+            ],
+            answer: 1,
+            explanation: "(0, 0, 0) turns Red, Green, and Blue all off, producing pure black."
+          }
+        },
+        {
+          day: 21,
+          week: 3,
+          weekTitle: "Week 3 — Files, Errors & 2D Game Foundations",
+          title: "Week 3 Mini-Project — Dodge-the-Block Game",
+          topic: "Week 3 Project: Dodge-the-Block (Pygame)",
+          isGame: true,
+          filename: "day21_dodge_the_block.py",
+          desktopNote: "Run the full playable game on your computer: <code>pip install pygame</code> then <code>python day21_dodge_the_block.py</code>",
+          intro: [
+            "Week 3 Mini-Project day! Today you assemble a COMPLETE playable Pygame game.",
+            "## The Game: Dodge-the-Block",
+            "1. You control a black square at the bottom of a yellow screen.",
+            "2. Enemy blocks drop randomly from the top of the screen.",
+            "3. Every block you dodge adds +1 to your score.",
+            "4. As your score rises, falling speed increases slowly!",
+            "5. If a block touches your player, it is Game Over — press R to restart.",
+            "## How the Browser Preview Works",
+            "Pygame needs a desktop window, so the full copy-paste code is on the LEFT.",
+            "Click 'DOWNLOAD .PY FILE' and run it with Python on your PC or laptop!",
+            "On the RIGHT, we run the exact same Dodge-the-Block logic in pure Python.",
+            "You can see the player dodging falling blocks frame-by-frame in real time!",
+            "Notice how the exact same logic (spawn, fall, score, collide) powers both versions.",
+            "This is the secret of real game development: separate game RULES from graphics.",
+            "Click CONTINUE to grab your playable Dodge-the-Block game!"
+          ],
+          exampleCode:
+`# Day 21: Complete Playable Dodge-the-Block Game (Pygame)
+# Install once: pip install pygame
+import pygame
+import random
+import sys
+
+pygame.init()
+WIDTH, HEIGHT = 600, 700
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption("Day 21 - Dodge the Block")
+clock = pygame.time.Clock()
+font = pygame.font.SysFont(None, 42)
+
+YELLOW = (255, 214, 0)
+BLACK = (0, 0, 0)
+WHITE = (255, 255, 255)
+
+def reset_game():
+    player = pygame.Rect(WIDTH // 2 - 25, HEIGHT - 90, 50, 50)
+    block = pygame.Rect(random.randint(0, WIDTH - 50), -50, 50, 50)
+    return player, block, 0, 6, False
+
+player, block, score, speed, game_over = reset_game()
+
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+        if event.type == pygame.KEYDOWN and game_over and event.key == pygame.K_r:
+            player, block, score, speed, game_over = reset_game()
+
+    if not game_over:
+        keys = pygame.key.get_pressed()
+        if keys[pygame.K_LEFT] or keys[pygame.K_a]:
+            player.x -= 8
+        if keys[pygame.K_RIGHT] or keys[pygame.K_d]:
+            player.x += 8
+        player.x = max(0, min(WIDTH - player.width, player.x))
+
+        # Move enemy block down
+        block.y += speed
+        if block.y > HEIGHT:
+            score += 1
+            speed = min(16, 6 + score // 3)
+            block.x = random.randint(0, WIDTH - block.width)
+            block.y = -50
+
+        # Check collision
+        if player.colliderect(block):
+            game_over = True
+
+    # Draw
+    screen.fill(YELLOW)
+    pygame.draw.rect(screen, BLACK, player)
+    pygame.draw.rect(screen, WHITE, block)
+    pygame.draw.rect(screen, BLACK, block, 3)
+
+    score_img = font.render(f"Score: {score}", True, BLACK)
+    screen.blit(score_img, (16, 16))
+
+    if game_over:
+        over_img = font.render("GAME OVER! Press R to Restart", True, BLACK)
+        screen.blit(over_img, (WIDTH // 2 - over_img.get_width() // 2, HEIGHT // 2))
+
+    pygame.display.flip()
+    clock.tick(60)
+
+pygame.quit()
+sys.exit()`,
+          starterCode:
+`# Pure-Python Logic Preview of Dodge-the-Block
+import random
+
+player_x = 2
+block_x = random.randint(0, 4)
+score = 0
+
+for turn in range(1, 7):
+    block_y = turn  # falls toward player at row 5
+    print(f"Turn {turn}: Player col={player_x} | Block at ({block_x}, {block_y})")
+    if turn == 5:
+        if block_x == player_x:
+            print("HIT! Game Over.")
+            break
+        else:
+            score += 1
+            print(f"DODGED! Score = {score}")`,
+          practicePrompt: "Click RUN / CHECK to simulate Dodge-the-Block logic, or download day21_dodge_the_block.py!",
+          expectedCheck: { type: "stdoutIncludesAny", values: ["turn", "block", "dodged", "hit"], hint: "Run the Dodge-the-Block logic simulation." },
+          task: "Download day21_dodge_the_block.py and adjust the starting speed or block width.",
+          quiz: {
+            question: "Which Pygame method checks if two rectangles (player and block) overlap?",
+            options: [
+              "player.hit(block)",
+              "player.touch(block)",
+              "player.colliderect(block)",
+              "pygame.bump(player, block)"
+            ],
+            answer: 2,
+            explanation: "Rect.colliderect(other_rect) returns True whenever two rectangles overlap."
+          }
+        },
+        {
+          day: 22,
+          week: 4,
+          weekTitle: "Week 4 — 2D Mario-Style, 3D Concepts & Final Showcase",
+          title: "Collision Detection (Hits, Coins & Walls)",
+          topic: "AABB Collision Detection",
+          isGame: true,
+          filename: "day22_collision_coins_walls.py",
+          desktopNote: "Run on your computer: <code>pip install pygame</code> then <code>python day22_collision_coins_walls.py</code>",
+          intro: [
+            "Welcome to Week 4 — the final week of your 30-day sprint!",
+            "Yesterday you saw player.colliderect(block). Today you learn HOW collisions work.",
+            "## AABB Collision (Axis-Aligned Bounding Box)",
+            "Almost every 2D game wraps objects in invisible rectangles called hitboxes.",
+            "Two rectangles overlap if ALL four facts are true at the same time:",
+            "1. A's left edge < B's right edge",
+            "2. A's right edge > B's left edge",
+            "3. A's top edge < B's bottom edge",
+            "4. A's bottom edge > B's top edge",
+            "## Three Kinds of Collisions",
+            "1. Coins / Pickups: When you touch them, add score and remove the coin!",
+            "2. Walls: When you touch them, undo the move so you cannot walk through.",
+            "3. Enemies / Hazards: Take damage or trigger Game Over.",
+            "## Pro Trick: Remove Collected Coins Safely",
+            "Use for coin in coins[:]: (a copy of the list) when calling coins.remove(coin).",
+            "Modifying a list while looping directly over it can skip items!",
+            "Click CONTINUE to collect coins and block against walls!"
+          ],
+          exampleCode:
+`# Day 22: Collision Detection — Coins & Walls (Pygame)
+import pygame
+import sys
+
+pygame.init()
+WIDTH, HEIGHT = 700, 500
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption("Day 22 - Coins & Walls")
+clock = pygame.time.Clock()
+font = pygame.font.SysFont(None, 36)
+
+YELLOW = (255, 214, 0)
+BLACK = (0, 0, 0)
+WHITE = (255, 255, 255)
+
+player = pygame.Rect(60, 220, 40, 40)
+wall = pygame.Rect(300, 140, 40, 220)
+coins = [
+    pygame.Rect(180, 230, 22, 22),
+    pygame.Rect(460, 160, 22, 22),
+    pygame.Rect(520, 310, 22, 22),
+]
+score = 0
+speed = 5
+
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+    old_pos = player.topleft
+    keys = pygame.key.get_pressed()
+    if keys[pygame.K_LEFT]: player.x -= speed
+    if keys[pygame.K_RIGHT]: player.x += speed
+    if keys[pygame.K_UP]: player.y -= speed
+    if keys[pygame.K_DOWN]: player.y += speed
+
+    # Wall collision: revert to old position
+    if player.colliderect(wall):
+        player.topleft = old_pos
+
+    # Coin collision: collect and score
+    for coin in coins[:]:
+        if player.colliderect(coin):
+            coins.remove(coin)
+            score += 10
+
+    screen.fill(YELLOW)
+    pygame.draw.rect(screen, BLACK, wall)
+    for coin in coins:
+        pygame.draw.ellipse(screen, WHITE, coin)
+        pygame.draw.ellipse(screen, BLACK, coin, 2)
+    pygame.draw.rect(screen, BLACK, player)
+    screen.blit(font.render(f"Coins: {score}  Left: {len(coins)}", True, BLACK), (16, 16))
+
+    pygame.display.flip()
+    clock.tick(60)
+
+pygame.quit()
+sys.exit()`,
+          starterCode:
+`# Write the real AABB collision formula in pure Python!
+def is_colliding(a, b):
+    # each rect is (x, y, width, height)
+    ax, ay, aw, ah = a
+    bx, by, bw, bh = b
+    return (
+        ax < bx + bw and
+        ax + aw > bx and
+        ay < by + bh and
+        ay + ah > by
+    )
+
+player = (100, 100, 40, 40)
+coin_close = (120, 110, 20, 20)
+coin_far = (300, 300, 20, 20)
+
+print("Touch close coin?", is_colliding(player, coin_close))
+print("Touch far coin?", is_colliding(player, coin_far))`,
+          practicePrompt: "Change coin_far coordinates so it overlaps the player, then click RUN / CHECK.",
+          expectedCheck: { type: "stdoutIncludesAny", values: ["true", "false", "coin"], hint: "Run is_colliding() to check both coins." },
+          task: "Add a wall tuple at (100, 150, 80, 20) and test whether the player collides with it.",
+          quiz: {
+            question: "Why should we loop over coins[:] when removing coins inside the loop?",
+            options: [
+              "To make coins bigger",
+              "To avoid skipping items while modifying the list",
+              "To draw coins faster",
+              "Pygame forbids removing from lists"
+            ],
+            answer: 1,
+            explanation: "Looping over a shallow copy (coins[:]) safely lets you remove items from the original list without skipping elements."
+          }
+        },
+        {
+          day: 23,
+          week: 4,
+          weekTitle: "Week 4 — 2D Mario-Style, 3D Concepts & Final Showcase",
+          title: "Gravity & Jumping Mechanics (Mario-Style Physics)",
+          topic: "Gravity, Jump & Platforms",
+          isGame: true,
+          filename: "day23_gravity_jumping.py",
+          desktopNote: "Run on your computer: <code>pip install pygame</code> then <code>python day23_gravity_jumping.py</code>",
+          intro: [
+            "How does Mario leap into the air, slow down at the peak, and fall smoothly?",
+            "It only takes 3 tiny lines of physics!",
+            "## The 3 Magic Variables of Jumping",
+            "vel_y   = 0       # vertical speed (negative = going UP, positive = going DOWN)",
+            "gravity = 0.6     # pulls the player downward every frame",
+            "jump_power = -14  # instant upward kick when Space is pressed",
+            "## What Happens Every Frame",
+            "1. vel_y += gravity   -> gravity slowly bends upward speed into downward speed.",
+            "2. player.y += vel_y  -> moves player using that vertical speed.",
+            "3. If player touches the ground:",
+            "     player.bottom = ground_y",
+            "     vel_y = 0",
+            "     on_ground = True",
+            "## Why Check on_ground?",
+            "Without on_ground, holding Space lets the player fly forever like Flappy Bird!",
+            "With if keys[SPACE] and on_ground:, the player can only jump from a solid surface.",
+            "Click CONTINUE to simulate Mario's jump arc frame-by-frame!"
+          ],
+          exampleCode:
+`# Day 23: Mario-Style Gravity & Jumping (Pygame)
+import pygame
+import sys
+
+pygame.init()
+WIDTH, HEIGHT = 800, 500
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption("Day 23 - Gravity & Jumping")
+clock = pygame.time.Clock()
+
+YELLOW = (255, 214, 0)
+BLACK = (0, 0, 0)
+
+player = pygame.Rect(150, 350, 44, 56)
+platforms = [
+    pygame.Rect(0, 430, WIDTH, 70),      # ground
+    pygame.Rect(300, 330, 180, 22),      # floating platform 1
+    pygame.Rect(540, 250, 160, 22),      # floating platform 2
+]
+
+vel_y = 0
+gravity = 0.7
+jump_power = -15
+on_ground = False
+speed = 6
+
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+    keys = pygame.key.get_pressed()
+    if keys[pygame.K_LEFT]: player.x -= speed
+    if keys[pygame.K_RIGHT]: player.x += speed
+    if (keys[pygame.K_SPACE] or keys[pygame.K_UP]) and on_ground:
+        vel_y = jump_power
+        on_ground = False
+
+    # Gravity physics
+    vel_y += gravity
+    player.y += vel_y
+    on_ground = False
+
+    # Land on platforms when falling
+    for plat in platforms:
+        if player.colliderect(plat) and vel_y >= 0:
+            player.bottom = plat.top
+            vel_y = 0
+            on_ground = True
+
+    player.x = max(0, min(WIDTH - player.width, player.x))
+
+    screen.fill(YELLOW)
+    for plat in platforms:
+        pygame.draw.rect(screen, BLACK, plat)
+    pygame.draw.rect(screen, BLACK, player)
+    pygame.display.flip()
+    clock.tick(60)
+
+pygame.quit()
+sys.exit()`,
+          starterCode:
+`# Frame-by-frame Jump Arc Simulator!
+ground_y = 100
+y = ground_y
+vel_y = -12   # Jump!
+gravity = 2
+
+for frame in range(1, 16):
+    vel_y += gravity
+    y += vel_y
+    if y >= ground_y:
+        y = ground_y
+        vel_y = 0
+        print(f"Frame {frame:2d}: y={y:3d} (LANDED)")
+        break
+    print(f"Frame {frame:2d}: y={y:3d}, vel_y={vel_y:+d}")`,
+          practicePrompt: "Change jump speed (vel_y = -16) or gravity (1) to feel Moon gravity vs Earth gravity!",
+          expectedCheck: { type: "stdoutIncludesAny", values: ["frame", "landed", "vel_y"], hint: "Run the jump simulator to see the arc go up and back down." },
+          task: "Try gravity = 1 and vel_y = -10 to see how much longer the player stays in the air.",
+          quiz: {
+            question: "Why is jump_power a NEGATIVE number (like -15) in Pygame?",
+            options: [
+              "Negative numbers mean going UP on screen because y=0 is at the top",
+              "Negative numbers stop gravity forever",
+              "Pygame reverses all positive numbers",
+              "It prevents double jumping"
+            ],
+            answer: 0,
+            explanation: "Because y increases downward, subtracting from y (negative velocity) launches the player upward."
+          }
+        },
+        {
+          day: 24,
+          week: 4,
+          weekTitle: "Week 4 — 2D Mario-Style, 3D Concepts & Final Showcase",
+          title: "Scoring, Lives & Game Over / Restart Screens",
+          topic: "Game States: Menu, Playing, Game Over",
+          isGame: true,
+          filename: "day24_states_lives_restart.py",
+          desktopNote: "Run on your computer: <code>pip install pygame</code> then <code>python day24_states_lives_restart.py</code>",
+          intro: [
+            "Real games do not dump you straight into action and freeze when you lose.",
+            "They use clean Game States:",
+            "\"MENU\"      -> Shows title and 'Press ENTER to Start'",
+            "\"PLAYING\"   -> Runs movement, scoring, and enemy logic",
+            "\"GAME_OVER\" -> Shows final score, high score, and 'Press R to Restart'",
+            "## Why a State Variable Is Magical",
+            "With one string variable state = \"MENU\", your if / elif / else controls the whole app!",
+            "if state == \"MENU\": draw title screen",
+            "elif state == \"PLAYING\": update game world",
+            "elif state == \"GAME_OVER\": show score and restart prompt",
+            "## Tracking Lives & Invincibility",
+            "Give the player lives = 3 instead of instant death.",
+            "When hit, subtract 1 life and only jump to \"GAME_OVER\" when lives == 0.",
+            "A clean restart() function resets score, lives, and positions instantly.",
+            "Click CONTINUE to practice game state transitions!"
+          ],
+          exampleCode:
+`# Day 24: Menu, Playing & Game Over States + Lives (Pygame)
+import pygame
+import sys
+
+pygame.init()
+WIDTH, HEIGHT = 700, 500
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption("Day 24 - Game States & Lives")
+clock = pygame.time.Clock()
+font = pygame.font.SysFont(None, 40)
+
+YELLOW = (255, 214, 0)
+BLACK = (0, 0, 0)
+
+def reset():
+    return {"score": 0, "lives": 3, "state": "PLAYING"}
+
+data = {"score": 0, "lives": 3, "state": "MENU"}
+high_score = 0
+
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+        if event.type == pygame.KEYDOWN:
+            if data["state"] == "MENU" and event.key == pygame.K_RETURN:
+                data = reset()
+            elif data["state"] == "PLAYING":
+                if event.key == pygame.K_SPACE:
+                    data["score"] += 10
+                if event.key == pygame.K_h:  # Simulate taking a hit
+                    data["lives"] -= 1
+                    if data["lives"] <= 0:
+                        high_score = max(high_score, data["score"])
+                        data["state"] = "GAME_OVER"
+            elif data["state"] == "GAME_OVER" and event.key == pygame.K_r:
+                data = reset()
+
+    screen.fill(YELLOW)
+    if data["state"] == "MENU":
+        txt = font.render("PRESS ENTER TO START", True, BLACK)
+        screen.blit(txt, (160, 220))
+    elif data["state"] == "PLAYING":
+        screen.blit(font.render(f"Score: {data['score']}", True, BLACK), (20, 20))
+        screen.blit(font.render(f"Lives: {data['lives']}", True, BLACK), (20, 60))
+        screen.blit(font.render("SPACE = +10 pts | H = Hit", True, BLACK), (160, 240))
+    else:
+        screen.blit(font.render(f"GAME OVER | Score: {data['score']}", True, BLACK), (140, 190))
+        screen.blit(font.render(f"Best: {high_score} | Press R to Restart", True, BLACK), (120, 250))
+
+    pygame.display.flip()
+    clock.tick(60)
+
+pygame.quit()
+sys.exit()`,
+          starterCode:
+`# Game State Machine Simulator
+state = "MENU"
+score = 0
+lives = 3
+high_score = 0
+
+events = ["START", "COIN", "COIN", "HIT", "HIT", "HIT", "RESTART"]
+for e in events:
+    if state == "MENU" and e == "START":
+        state = "PLAYING"
+    elif state == "PLAYING" and e == "COIN":
+        score += 10
+    elif state == "PLAYING" and e == "HIT":
+        lives -= 1
+        if lives <= 0:
+            high_score = max(high_score, score)
+            state = "GAME_OVER"
+    elif state == "GAME_OVER" and e == "RESTART":
+        score, lives, state = 0, 3, "PLAYING"
+    print(f"Event={e:7s} -> state={state:9s} score={score} lives={lives} best={high_score}")`,
+          practicePrompt: "Add more COIN events before the 3rd HIT to raise your high_score!",
+          expectedCheck: { type: "stdoutIncludesAny", values: ["game_over", "playing", "restart", "best="], hint: "Run the game state simulator to watch MENU -> PLAYING -> GAME_OVER." },
+          task: "Add a 'PAUSED' state triggered by a 'PAUSE' event and unpaused by 'RESUME'.",
+          quiz: {
+            question: "Why should high_score live outside the reset() function?",
+            options: [
+              "So high_score is remembered even after the player restarts the game",
+              "Because functions cannot read numbers",
+              "Because Pygame deletes variables inside functions",
+              "So score always stays zero"
+            ],
+            answer: 0,
+            explanation: "Restarting resets score and lives, while high_score must persist across rounds."
+          }
+        },
+        {
+          day: 25,
+          week: 4,
+          weekTitle: "Week 4 — 2D Mario-Style, 3D Concepts & Final Showcase",
+          title: "Sound Effects, Sprites & Polish for 2D Games",
+          topic: "Sprites, Sound & Game Juice",
+          isGame: true,
+          filename: "day25_sprites_sound_polish.py",
+          desktopNote: "Run on your computer: <code>pip install pygame</code> then <code>python day25_sprites_sound_polish.py</code> (optional: add hero.png & coin.wav in same folder).",
+          intro: [
+            "Squares and silence work for prototypes — polish makes games feel ALIVE.",
+            "## 1. Loading Sprites (Images)",
+            "img = pygame.image.load(\"hero.png\").convert_alpha()",
+            "img = pygame.transform.scale(img, (48, 48))",
+            "screen.blit(img, player)",
+            "Always wrap image loading in try / except so your game still runs if an image is missing!",
+            "## 2. Playing Sound Effects & Music",
+            "pygame.mixer.init()",
+            "jump_sfx = pygame.mixer.Sound(\"jump.wav\")",
+            "jump_sfx.play()",
+            "For looping background music:",
+            "pygame.mixer.music.load(\"theme.mp3\")",
+            "pygame.mixer.music.play(-1)  # -1 loops forever",
+            "## 3. Game Juice (Tiny Tricks That Feel Amazing)",
+            "- Particles: Spawn 6–10 tiny shrinking squares when collecting a coin!",
+            "- Screen shake: Offset drawing by random (-3, 3) for 6 frames on hit.",
+            "- Flash feedback: Blink the player briefly after taking damage.",
+            "Even simple black-and-yellow blocks feel incredible with particles and sound!",
+            "Click CONTINUE to explore sprite loading and particle bursts!"
+          ],
+          exampleCode:
+`# Day 25: Sprites, Sound Fallback & Particle Juice (Pygame)
+import pygame
+import random
+import sys
+
+pygame.init()
+try:
+    pygame.mixer.init()
+except pygame.error:
+    pass
+
+WIDTH, HEIGHT = 700, 500
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption("Day 25 - Juice & Particles")
+clock = pygame.time.Clock()
+
+YELLOW = (255, 214, 0)
+BLACK = (0, 0, 0)
+WHITE = (255, 255, 255)
+
+# Optional sprite loader with safe fallback
+player_sprite = None
+try:
+    raw = pygame.image.load("hero.png").convert_alpha()
+    player_sprite = pygame.transform.scale(raw, (48, 48))
+except Exception:
+    player_sprite = None  # Draw clean rectangle if hero.png not present
+
+particles = []
+
+def spawn_burst(x, y, count=14):
+    for _ in range(count):
+        particles.append({
+            "x": x, "y": y,
+            "vx": random.uniform(-4, 4),
+            "vy": random.uniform(-5, 2),
+            "life": random.randint(15, 30)
+        })
+
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            spawn_burst(*event.pos)
+
+    for p in particles[:]:
+        p["x"] += p["vx"]
+        p["y"] += p["vy"]
+        p["vy"] += 0.2
+        p["life"] -= 1
+        if p["life"] <= 0:
+            particles.remove(p)
+
+    screen.fill(YELLOW)
+    if player_sprite:
+        screen.blit(player_sprite, (326, 226))
+    else:
+        pygame.draw.rect(screen, BLACK, (326, 226, 48, 48))
+
+    for p in particles:
+        size = max(2, p["life"] // 4)
+        pygame.draw.rect(screen, WHITE if p["life"] % 2 == 0 else BLACK, (p["x"], p["y"], size, size))
+
+    pygame.display.flip()
+    clock.tick(60)
+
+pygame.quit()
+sys.exit()`,
+          starterCode:
+`# Simulate a coin particle burst in pure Python
+import random
+
+particles = []
+for i in range(5):
+    particles.append({
+        "x": 100, "y": 100,
+        "vx": random.randint(-3, 3),
+        "vy": random.randint(-5, -1),
+        "life": 3
+    })
+
+for tick in range(1, 4):
+    print(f"--- Tick {tick} ---")
+    for p in particles:
+        p["x"] += p["vx"]
+        p["y"] += p["vy"]
+        p["life"] -= 1
+        print(f"  particle at ({p['x']}, {p['y']}), life={p['life']}")`,
+          practicePrompt: "Watch particle coordinates fly outward across 3 ticks, or download the Pygame click-burst demo.",
+          expectedCheck: { type: "stdoutIncludesAny", values: ["tick", "particle", "life="], hint: "Run the particle burst simulation." },
+          task: "Add gravity (p['vy'] += 1) inside the particle loop so bursts arc downward.",
+          quiz: {
+            question: "What does pygame.mixer.music.play(-1) do?",
+            options: [
+              "Plays the song backwards",
+              "Loops the music forever",
+              "Mutes the music",
+              "Plays the song once at half speed"
+            ],
+            answer: 1,
+            explanation: "Passing -1 as the loop count tells Pygame to repeat the background music indefinitely."
+          }
+        },
+        {
+          day: 26,
+          week: 4,
+          weekTitle: "Week 4 — 2D Mario-Style, 3D Concepts & Final Showcase",
+          title: "Intro to 3D Concepts in Python",
+          topic: "3D Axes (x, y, z), Cameras & Ursina",
+          isGame: true,
+          filename: "day26_3d_math_vectors.py",
+          desktopNote: "Pure Python 3D math file! Run with: <code>python day26_3d_math_vectors.py</code>",
+          intro: [
+            "You already understand 2D games (x and y). Ready for the 3rd dimension?",
+            "## Adding the Z-Axis",
+            "2D has two directions: x (left/right) and y (up/down).",
+            "3D simply adds ONE more number: z (forward/backward depth)!",
+            "Every object in a 3D world sits at a point (x, y, z).",
+            "## The 4 Core 3D Building Blocks",
+            "1. Mesh / Model -> The 3D shape (cube, sphere, plane, character model).",
+            "2. Texture / Color -> The skin wrapped around the shape.",
+            "3. Light -> Makes objects look solid with bright and shady sides.",
+            "4. Camera -> Your player's eyes looking into the 3D scene.",
+            "## Popular Python 3D Game Libraries",
+            "- Ursina Engine: Beginner-friendly, built on Panda3D, great for fast 3D prototypes.",
+            "- Panda3D: Powerful open-source engine used in full 3D games.",
+            "- ModernGL / PyOpenGL: Low-level graphics for custom shaders.",
+            "## 3D Distance Formula",
+            "Remember Day 16's 2D distance sqrt(dx**2 + dy**2)?",
+            "In 3D, just add dz**2!",
+            "distance = math.sqrt(dx**2 + dy**2 + dz**2)",
+            "Tomorrow you build a real interactive 3D block scene using Ursina!",
+            "Click CONTINUE to compute 3D vectors and distances!"
+          ],
+          exampleCode:
+`# Day 26: 3D Vectors, Positions & Distance in Python
+import math
+
+class Vec3:
+    def __init__(self, x, y, z):
+        self.x = x
+        self.y = y
+        self.z = z
+
+    def distance_to(self, other):
+        dx = other.x - self.x
+        dy = other.y - self.y
+        dz = other.z - self.z
+        return math.sqrt(dx**2 + dy**2 + dz**2)
+
+    def __repr__(self):
+        return f"Vec3({self.x}, {self.y}, {self.z})"
+
+if __name__ == "__main__":
+    camera = Vec3(0, 2, -10)
+    cube = Vec3(0, 0, 0)
+    enemy = Vec3(3, 4, 12)
+
+    print("Camera:", camera)
+    print("Cube:", cube)
+    print("Enemy:", enemy)
+    print("Camera -> Cube distance:", round(camera.distance_to(cube), 2))
+    print("Cube -> Enemy distance:", round(cube.distance_to(enemy), 2))`,
+          starterCode:
+`# Test 3D (x, y, z) distance between player and treasure
+import math
+
+player = (0, 0, 0)
+treasure = (3, 4, 12)
+
+dx = treasure[0] - player[0]
+dy = treasure[1] - player[1]
+dz = treasure[2] - player[2]
+dist = math.sqrt(dx**2 + dy**2 + dz**2)
+
+print("Player:", player)
+print("Treasure:", treasure)
+print("3D Distance:", dist)`,
+          practicePrompt: "Change treasure coordinates (x, y, z) to test distances in 3D space.",
+          expectedCheck: { type: "stdoutIncludesAny", values: ["distance", "player", "treasure"], hint: "Run the 3D distance calculator." },
+          task: "Check if the player is within pickup range (dist <= 5) and print 'Found treasure!' if true.",
+          quiz: {
+            question: "What does the 3rd axis (z) add when moving from 2D to 3D?",
+            options: [
+              "Sound volume",
+              "Depth (forward and backward)",
+              "Screen brightness",
+              "Frame rate"
+            ],
+            answer: 1,
+            explanation: "x is left/right, y is up/down, and z is depth (forward/backward)."
+          }
+        },
+        {
+          day: 27,
+          week: 4,
+          weekTitle: "Week 4 — 2D Mario-Style, 3D Concepts & Final Showcase",
+          title: "Building a Basic 3D Block / Movement Scene",
+          topic: "Ursina 3D Starter Scene",
+          isGame: true,
+          filename: "day27_ursina_3d_scene.py",
+          desktopNote: "Run on your computer: <code>pip install ursina</code> then <code>python day27_ursina_3d_scene.py</code>",
+          intro: [
+            "Today you write a REAL interactive 3D world in under 40 lines of Python!",
+            "We use the Ursina Engine — it makes 3D scenes feel almost as easy as print().",
+            "## What Every Entity Is in Ursina",
+            "An Entity is any 3D object: a floor, a cube, a tree, a player, or a coin.",
+            "Entity(model='cube', color=color.black, position=(0, 1, 0), scale=(1, 1, 1))",
+            "## Moving Objects Every Frame",
+            "Just define a function called update():",
+            "Ursina calls update() automatically every single frame!",
+            "Use held_keys['w'], held_keys['s'], held_keys['a'], held_keys['d'] to move.",
+            "Multiply speed by time.dt (delta time) so movement speed is identical on every PC!",
+            "## Controlling the Camera",
+            "Set camera.position = (0, 6, -14) and camera.look_at(player).",
+            "Or drop in FirstPersonController() later to walk around like Minecraft!",
+            "Download day27_ursina_3d_scene.py on the left, and test the 3D WASD logic on the right!",
+            "Click CONTINUE to build your first 3D scene!"
+          ],
+          exampleCode:
+`# Day 27: Basic 3D Block & WASD Movement Scene (Ursina)
+# Install once: pip install ursina
+from ursina import *
+
+app = Ursina()
+window.title = "Day 27 - My First 3D Scene"
+window.color = color.rgb(255, 214, 0)
+
+# Ground plane
+ground = Entity(
+    model="plane",
+    scale=(20, 1, 20),
+    color=color.white,
+    texture="white_cube",
+    texture_scale=(20, 20),
+    collider="box"
+)
+
+# Controllable 3D player cube
+player = Entity(
+    model="cube",
+    color=color.black,
+    position=(0, 0.5, 0),
+    scale=(1, 1, 1)
+)
+
+# Decorative target block spinning in 3D
+target = Entity(
+    model="cube",
+    color=color.black,
+    position=(4, 1, 4),
+    scale=(1, 1, 1)
+)
+
+def update():
+    speed = 6 * time.dt
+    if held_keys["a"]: player.x -= speed
+    if held_keys["d"]: player.x += speed
+    if held_keys["w"]: player.z += speed
+    if held_keys["s"]: player.z -= speed
+    if held_keys["space"]: player.y += speed
+    if held_keys["shift"]: player.y = max(0.5, player.y - speed)
+
+    target.rotation_y += 60 * time.dt
+    camera.position = (player.x, player.y + 6, player.z - 12)
+    camera.look_at(player)
+
+app.run()`,
+          starterCode:
+`# Browser Simulation of 3D WASD Movement with delta time (dt)
+pos = {"x": 0.0, "y": 0.5, "z": 0.0}
+speed = 6.0
+dt = 1 / 60   # 60 FPS
+
+inputs = ["w", "w", "d", "space", "d"]
+for key in inputs:
+    step = speed * dt
+    if key == "w": pos["z"] += step
+    if key == "s": pos["z"] -= step
+    if key == "d": pos["x"] += step
+    if key == "a": pos["x"] -= step
+    if key == "space": pos["y"] += step
+    print(f"Key '{key}' -> x={pos['x']:.2f}, y={pos['y']:.2f}, z={pos['z']:.2f}")`,
+          practicePrompt: "Simulate WASD + Space movement in 3D, and download day27_ursina_3d_scene.py to run locally!",
+          expectedCheck: { type: "stdoutIncludesAny", values: ["key", "x=", "z="], hint: "Run the 3D movement simulation." },
+          task: "Add a 's' and 'a' key press to the inputs list and print the final distance from origin (0, 0.5, 0).",
+          quiz: {
+            question: "Why do 3D games multiply movement speed by time.dt (delta time)?",
+            options: [
+              "To make objects move smoothly at the same speed on slow and fast computers",
+              "To make cubes turn yellow",
+              "To disable gravity",
+              "To reduce memory usage"
+            ],
+            answer: 0,
+            explanation: "Delta time is the seconds since the last frame, keeping real-world speed consistent regardless of FPS."
+          }
+        },
+        {
+          day: 28,
+          week: 4,
+          weekTitle: "Week 4 — 2D Mario-Style, 3D Concepts & Final Showcase",
+          title: "Debugging & Optimizing Your Games",
+          topic: "Finding Bugs & Optimizing Loops",
+          isGame: true,
+          filename: "day28_debugging_checklist.py",
+          desktopNote: "Pure Python debugging exercise! Run with: <code>python day28_debugging_checklist.py</code>",
+          intro: [
+            "Every game developer spends half their time building and half their time debugging.",
+            "Today you learn how to hunt bugs quickly and keep games running at a smooth 60 FPS.",
+            "## The 5-Step Bug Hunter Checklist",
+            "1. Read the traceback FROM THE BOTTOM UP — the last line is the exact error.",
+            "2. Check the line number mentioned right above it.",
+            "3. Print variable values before the broken line (print(\"DEBUG:\", x, y)).",
+            "4. Check common culprits: = vs ==, wrong indentation, off-by-one range().",
+            "5. Reproduce the bug consistently before guessing a fix.",
+            "## 4 Simple Optimization Wins",
+            "1. Never load images/fonts inside the while running: loop! Load ONCE before it.",
+            "2. Remove bullets/enemies that leave the screen so lists never grow forever.",
+            "3. Reuse calculations outside inner loops when values do not change.",
+            "4. Always cap FPS with clock.tick(60) so the CPU does not overheat at 1000 FPS.",
+            "In the codespace on the right, there is a small buggy score tracker.",
+            "Run it, read the error/output, and fix it!",
+            "Click CONTINUE to practice squashing bugs!"
+          ],
+          exampleCode:
+`# Day 28: Fixed & Optimized Game Loop Example
+def remove_offscreen(bullets, height=600):
+    # List comprehension: clean & fast!
+    return [b for b in bullets if 0 <= b["y"] <= height]
+
+def average_score(scores):
+    if len(scores) == 0:
+        return 0
+    return sum(scores) / len(scores)
+
+if __name__ == "__main__":
+    bullets = [{"y": 100}, {"y": -20}, {"y": 450}, {"y": 800}]
+    alive = remove_offscreen(bullets)
+    print("Active bullets:", len(alive), alive)
+
+    print("Average [10, 20, 30]:", average_score([10, 20, 30]))
+    print("Average []:", average_score([]))`,
+          starterCode:
+`# DEBUG CHALLENGE: Fix the bug so average_score([]) does NOT crash
+# and offscreen bullets (y < 0 or y > 600) are removed!
+def average_score(scores):
+    if not scores:
+        return 0
+    return sum(scores) / len(scores)
+
+bullets = [120, -15, 300, 650, 40]
+active = [y for y in bullets if 0 <= y <= 600]
+
+print("Active bullets:", active)
+print("Avg of [10, 20, 30]:", average_score([10, 20, 30]))
+print("Avg of empty list:", average_score([]))`,
+          practicePrompt: "Verify all 3 outputs print cleanly with zero errors.",
+          expectedCheck: { type: "stdoutIncludesAny", values: ["active", "avg", "20", "0"], hint: "Fix and run the debugging exercise." },
+          task: "Add a bullet at y = 600 (exact boundary) and check whether your condition keeps or removes it.",
+          quiz: {
+            question: "Which of these slows down a Pygame game the MOST?",
+            options: [
+              "Using a constant tuple for colors",
+              "Calling pygame.image.load() inside the 60-FPS game loop every frame",
+              "Calling clock.tick(60)",
+              "Removing offscreen bullets from a list"
+            ],
+            answer: 1,
+            explanation: "Loading image files from disk 60 times every second destroys performance. Always load assets once before the loop."
+          }
+        },
+        {
+          day: 29,
+          week: 4,
+          weekTitle: "Week 4 — 2D Mario-Style, 3D Concepts & Final Showcase",
+          title: "Final Project Part 1 — Plan & Code Your Own Game",
+          topic: "Final Project: Coin Collector Platformer / Dodge",
+          isGame: true,
+          filename: "day29_final_game_project.py",
+          desktopNote: "Run your capstone game locally: <code>pip install pygame</code> then <code>python day29_final_game_project.py</code>",
+          intro: [
+            "Day 29! Everything you practiced comes together in YOUR final game.",
+            "## Choose Your Track",
+            "Track A (Included ready-to-run on the left): Mini Coin-Runner Platformer.",
+            "  - Move left/right, jump with gravity across platforms, collect golden coins, dodge the patrolling enemy!",
+            "Track B (Remix it!): Upgrade Day 21's Dodge-the-Block with lives, power-ups, and saved high score.",
+            "## The 4-Step Game Plan",
+            "1. CORE LOOP: What does the player do every 5 seconds? (Jump + grab coin + avoid enemy.)",
+            "2. WIN / LOSE: When does a round end? (Lives reach 0 or target score reached.)",
+            "3. FEEDBACK: Score HUD, lives HUD, and clear restart key (R).",
+            "4. SAVE: Load and save best_score in highscore.json so records last!",
+            "Download day29_final_game_project.py and customize its colors, speed, platforms, and title!",
+            "Click CONTINUE to assemble your capstone project!"
+          ],
+          exampleCode:
+`# Day 29: Final Project — Mini Coin-Runner Platformer (Pygame)
+# Install once: pip install pygame
+import pygame
+import random
+import json
+import sys
+
+pygame.init()
+WIDTH, HEIGHT = 800, 520
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption("Day 29 - Final Python Game")
+clock = pygame.time.Clock()
+font = pygame.font.SysFont(None, 36)
+
+YELLOW = (255, 214, 0)
+BLACK = (0, 0, 0)
+WHITE = (255, 255, 255)
+
+SAVE_FILE = "final_highscore.json"
+
+def load_best():
+    try:
+        with open(SAVE_FILE, "r") as f:
+            return json.load(f).get("best", 0)
+    except Exception:
+        return 0
+
+def save_best(val):
+    try:
+        with open(SAVE_FILE, "w") as f:
+            json.dump({"best": val}, f)
+    except Exception:
+        pass
+
+platforms = [
+    pygame.Rect(0, 460, WIDTH, 60),
+    pygame.Rect(140, 350, 180, 20),
+    pygame.Rect(460, 300, 200, 20),
+    pygame.Rect(270, 200, 180, 20),
+]
+
+def reset_game():
+    player = pygame.Rect(60, 390, 38, 48)
+    enemy = pygame.Rect(480, 268, 32, 32)
+    coin = pygame.Rect(340, 162, 22, 22)
+    return {
+        "player": player, "enemy": enemy, "enemy_dir": 3,
+        "coin": coin, "vel_y": 0, "on_ground": False,
+        "score": 0, "lives": 3, "state": "PLAYING"
+    }
+
+def place_coin(coin):
+    plat = random.choice(platforms)
+    coin.x = random.randint(plat.left + 12, plat.right - 34)
+    coin.y = plat.top - 34
+
+best = load_best()
+g = reset_game()
+
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+        if event.type == pygame.KEYDOWN and g["state"] == "GAME_OVER" and event.key == pygame.K_r:
+            g = reset_game()
+
+    if g["state"] == "PLAYING":
+        p = g["player"]
+        keys = pygame.key.get_pressed()
+        if keys[pygame.K_LEFT] or keys[pygame.K_a]: p.x -= 6
+        if keys[pygame.K_RIGHT] or keys[pygame.K_d]: p.x += 6
+        if (keys[pygame.K_SPACE] or keys[pygame.K_UP] or keys[pygame.K_w]) and g["on_ground"]:
+            g["vel_y"] = -14
+            g["on_ground"] = False
+
+        g["vel_y"] += 0.65
+        p.y += g["vel_y"]
+        g["on_ground"] = False
+        for plat in platforms:
+            if p.colliderect(plat) and g["vel_y"] >= 0:
+                p.bottom = plat.top
+                g["vel_y"] = 0
+                g["on_ground"] = True
+        p.x = max(0, min(WIDTH - p.width, p.x))
+
+        # Enemy patrol
+        e = g["enemy"]
+        e.x += g["enemy_dir"]
+        if e.left < 460 or e.right > 660:
+            g["enemy_dir"] *= -1
+
+        # Coin pickup
+        if p.colliderect(g["coin"]):
+            g["score"] += 10
+            place_coin(g["coin"])
+
+        # Enemy hit
+        if p.colliderect(e):
+            g["lives"] -= 1
+            p.topleft = (60, 390)
+            g["vel_y"] = 0
+            if g["lives"] <= 0:
+                if g["score"] > best:
+                    best = g["score"]
+                    save_best(best)
+                g["state"] = "GAME_OVER"
+
+    screen.fill(YELLOW)
+    for plat in platforms:
+        pygame.draw.rect(screen, BLACK, plat)
+    pygame.draw.ellipse(screen, WHITE, g["coin"])
+    pygame.draw.ellipse(screen, BLACK, g["coin"], 2)
+    pygame.draw.rect(screen, BLACK, g["enemy"])
+    pygame.draw.rect(screen, WHITE, g["player"])
+    pygame.draw.rect(screen, BLACK, g["player"], 3)
+
+    hud = font.render(f"Score: {g['score']}   Lives: {g['lives']}   Best: {best}", True, BLACK)
+    screen.blit(hud, (16, 16))
+    if g["state"] == "GAME_OVER":
+        over = font.render("GAME OVER! Press R to Restart", True, BLACK)
+        screen.blit(over, (WIDTH // 2 - over.get_width() // 2, HEIGHT // 2))
+
+    pygame.display.flip()
+    clock.tick(60)
+
+pygame.quit()
+sys.exit()`,
+          starterCode:
+`# Final Project Design Checklist & Test Config
+game_plan = {
+    "title": "Yellow Jumper",
+    "genre": "2D Platformer",
+    "goal": "Collect coins and dodge the patrolling block",
+    "controls": "A/D or Arrows to move, Space to jump",
+    "starting_lives": 3,
+    "win_target_score": 100
+}
+
+for k, v in game_plan.items():
+    print(f"{k.upper()}: {v}")`,
+          practicePrompt: "Edit your game_plan dictionary above, then download day29_final_game_project.py!",
+          expectedCheck: { type: "stdoutIncludesAny", values: ["title", "genre", "goal", "controls"], hint: "Run your game design plan to verify every field." },
+          task: "Customize the title, add a 'powerup' key to your game_plan, and plan one twist for Day 30.",
+          quiz: {
+            question: "What makes a game design feel complete before adding fancy graphics?",
+            options: [
+              "A clear core loop, win/lose rule, score feedback, and easy restart",
+              "At least 500 lines of comments",
+              "10 different fonts on screen",
+              "No collision detection"
+            ],
+            answer: 0,
+            explanation: "Great games lock down the core loop, win/lose rules, clear feedback, and fast restarts first."
+          }
+        },
+        {
+          day: 30,
+          week: 4,
+          weekTitle: "Week 4 — 2D Mario-Style, 3D Concepts & Final Showcase",
+          title: "Final Polish, Graduation & Next Steps",
+          topic: "Graduation Showcase & Next Steps",
+          isGame: true,
+          filename: "day30_graduation_showcase.py",
+          desktopNote: "Save your graduation script and run it anytime with: <code>python day30_graduation_showcase.py</code>",
+          intro: [
+            "DAY 30! STOP AND SMILE — YOU ACTUALLY FINISHED ALL 30 DAYS!",
+            "Think back to Day 1 when print(\"Hello, Python!\") felt brand new.",
+            "Look at everything you now command:",
+            "- Variables, data types, input, math, and strings",
+            "- Decisions with if / elif / else and logical operators",
+            "- For loops, while loops, break, and continue",
+            "- Lists, tuples, dictionaries, and JSON",
+            "- Reusable functions with def and return",
+            "- Error handling with try / except",
+            "- Modules like random, math, and time",
+            "- Reading and saving real files",
+            "- Object-oriented classes and methods",
+            "- 2D game loops, movement, collisions, gravity, jumping, and states",
+            "- 3D axes, vectors, cameras, and Ursina scenes",
+            "- Debugging and optimizing real programs",
+            "## Your Final Polish Checklist",
+            "1. Read your game from top to bottom and remove unused variables.",
+            "2. Test edge cases: restarting twice, losing all lives, hitting walls.",
+            "3. Write a short README explaining controls and how to run your game.",
+            "4. Save your .py file somewhere safe (or upload it to GitHub!).",
+            "## Where to Go Next",
+            "- Build 2 more small games in Pygame or Ursina without tutorials.",
+            "- Learn APIs & web apps (Flask or FastAPI).",
+            "- Try automation scripts (renaming files, reading CSVs, reminders).",
+            "Finish Step B and Step C to unlock your official Graduation Certificate!",
+            "Click CONTINUE to run your final graduation script!"
+          ],
+          exampleCode:
+`# Day 30: Python Graduate Showcase Script
+import datetime
+
+def print_certificate(student_name):
+    today = datetime.date.today().isoformat()
+    skills = [
+        "Variables & Logic",
+        "Loops, Lists & Dicts",
+        "Functions & Error Handling",
+        "Files & JSON",
+        "Classes & Objects",
+        "2D Pygame Physics",
+        "3D Ursina Basics"
+    ]
+    border = "=" * 46
+    print(border)
+    print("   CERTIFICATE OF COMPLETION — 30 DAYS")
+    print(border)
+    print(f"Student : {student_name}")
+    print(f"Date    : {today}")
+    print("Time    : 30 Days x 30 Min = 15 Hours")
+    print("-" * 46)
+    print("Skills Unlocked:")
+    for s in skills:
+        print(f"  [X] {s}")
+    print(border)
+    print("Keep building. Never stop coding!")
+
+if __name__ == "__main__":
+    print_certificate("Python Graduate")`,
+          starterCode:
+`# Put YOUR name below and print your Python Graduation Banner!
+name = "Python Graduate"
+days = 30
+minutes_per_day = 30
+
+print("=" * 40)
+print(f"CONGRATULATIONS, {name.upper()}!")
+print(f"Completed: {days} days ({days * minutes_per_day} minutes)")
+print("Next goal: Build my own game & share it!")
+print("=" * 40)`,
+          practicePrompt: "Replace 'Python Graduate' with your real name and click RUN / CHECK!",
+          expectedCheck: { type: "stdoutIncludesAny", values: ["congratulations", "completed", "900"], hint: "Run your graduation banner script!" },
+          task: "Complete the final quiz below and click FINISH COURSE & GET CERTIFICATE to receive your printable certificate!",
+          quiz: {
+            question: "What is the single best way to keep growing after finishing this 30-day course?",
+            options: [
+              "Wait a year before writing code again",
+              "Keep building small real projects you care about every week",
+              "Memorize every library name without coding",
+              "Avoid reading error messages"
+            ],
+            answer: 1,
+            explanation: "Consistent building turns syntax knowledge into real problem-solving skill. Ship small projects often!"
+          }
+        }
+      ];
+
+      var STORAGE_KEY = "py30_course_state_v1";
+
+      function defaultState() {
+        return {
+          name: "",
+          age: "",
+          onboarded: false,
+          unlockedDay: 1,
+          completedDays: [],
+          streak: 0,
+          lastCompletedDate: "",
+          completionDate: "",
+          quizSolved: {},
+          savedCode: {}
+        };
+      }
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          var parsed = JSON.parse(raw);
+          var base = defaultState();
+          Object.keys(base).forEach(function (k) {
+            if (parsed[k] !== undefined && parsed[k] !== null) {
+              base[k] = parsed[k];
+            }
+          });
+          if (!Array.isArray(base.completedDays)) base.completedDays = [];
+          if (typeof base.unlockedDay !== "number" || base.unlockedDay < 1) base.unlockedDay = 1;
+          if (base.unlockedDay > 30) base.unlockedDay = 30;
+          return base;
+        } catch (err) {
+          return defaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+        }
+      }
+
+      function todayISO() {
+        var d = new Date();
+        var m = String(d.getMonth() + 1).padStart(2, "0");
+        var day = String(d.getDate()).padStart(2, "0");
+        return d.getFullYear() + "-" + m + "-" + day;
+      }
+
+      function yesterdayISO() {
+        var d = new Date();
+        d.setDate(d.getDate() - 1);
+        var m = String(d.getMonth() + 1).padStart(2, "0");
+        var day = String(d.getDate()).padStart(2, "0");
+        return d.getFullYear() + "-" + m + "-" + day;
+      }
+
+      var state = loadState();
+      var currentLessonDay = 1;
+      var currentStep = "intro";
+
+      function $(id) {
+        return document.getElementById(id);
+      }
+
+      var screens = {
+        start: $("screen-start"),
+        welcome: $("screen-welcome"),
+        ready: $("screen-ready"),
+        bye: $("screen-bye"),
+        dashboard: $("screen-dashboard"),
+        lesson: $("screen-lesson"),
+        certificate: $("screen-certificate")
+      };
+
+      function showScreen(key) {
+        Object.keys(screens).forEach(function (k) {
+          screens[k].classList.toggle("active", k === key);
+        });
+        window.scrollTo(0, 0);
+      }
+
+      var timerSeconds = 30 * 60;
+      var timerInterval = null;
+
+      function formatTimer(sec) {
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      }
+
+      function updateTimerLabel() {
+        var btn = $("btn-timer");
+        if (timerInterval) {
+          btn.textContent = formatTimer(timerSeconds) + " PAUSE";
+        } else if (timerSeconds === 0) {
+          btn.textContent = "30:00 DONE!";
+        } else {
+          btn.textContent = formatTimer(timerSeconds) + " START";
+        }
+      }
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        updateTimerLabel();
+      }
+
+      $("btn-timer").addEventListener("click", function () {
+        if (timerInterval) {
+          stopTimer();
+        } else {
+          if (timerSeconds <= 0) timerSeconds = 30 * 60;
+          timerInterval = setInterval(function () {
+            if (timerSeconds > 0) {
+              timerSeconds--;
+              updateTimerLabel();
+            } else {
+              stopTimer();
+            }
+          }, 1000);
+          updateTimerLabel();
+        }
+      });
+
+      $("btn-timer-reset").addEventListener("click", function () {
+        stopTimer();
+        timerSeconds = 30 * 60;
+        updateTimerLabel();
+      });
+
+      function fillPersonalizedText() {
+        var user = state.name || "Learner";
+        $("welcome-personal").textContent = "Great to have you here, " + user + ".";
+        $("ready-question").textContent = "Ready to begin, " + user + "?";
+        $("bye-message").textContent = "Bye bye, " + user + "! See you when you're ready.";
+      }
+
+      $("start-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var nameVal = $("input-name").value.trim();
+        var ageRaw = $("input-age").value.trim();
+        var ageNum = Number(ageRaw);
+        var errEl = $("start-error");
+
+        if (!nameVal) {
+          errEl.textContent = "Please enter your name to begin.";
+          errEl.classList.add("show");
+          $("input-name").focus();
+          return;
+        }
+        if (!ageRaw || isNaN(ageNum) || ageNum < 5 || ageNum > 120) {
+          errEl.textContent = "Please enter a valid age between 5 and 120.";
+          errEl.classList.add("show");
+          $("input-age").focus();
+          return;
+        }
+
+        errEl.classList.remove("show");
+        state.name = nameVal;
+        state.age = String(Math.floor(ageNum));
+        saveState();
+        fillPersonalizedText();
+        showScreen("welcome");
+      });
+
+      $("btn-welcome-continue").addEventListener("click", function () {
+        fillPersonalizedText();
+        showScreen("ready");
+      });
+
+      $("btn-start-now").addEventListener("click", function () {
+        state.onboarded = true;
+        saveState();
+        renderDashboard();
+        showScreen("dashboard");
+      });
+
+      $("btn-later").addEventListener("click", function () {
+        fillPersonalizedText();
+        showScreen("bye");
+      });
+
+      $("btn-return").addEventListener("click", function () {
+        fillPersonalizedText();
+        showScreen("ready");
+      });
+
+      function showDashNotice(msg) {
+        $("dash-notice-text").textContent = msg;
+        $("dash-notice").classList.add("show");
+      }
+
+      $("btn-dash-notice-close").addEventListener("click", function () {
+        $("dash-notice").classList.remove("show");
+      });
+
+      function renderDashboard() {
+        var user = state.name || "Learner";
+        var ageText = state.age ? " (Age " + state.age + ")" : "";
+        $("dash-greeting").textContent = "Welcome back, " + user + ageText;
+
+        var doneCount = state.completedDays.length;
+        $("stat-completed").textContent = doneCount + " / 30";
+        $("stat-unlocked").textContent = "Day " + state.unlockedDay;
+        $("stat-streak").textContent = state.streak + (state.streak === 1 ? " Day" : " Days");
+        $("progress-fill").style.width = Math.round((doneCount / 30) * 100) + "%";
+
+        var openBtn = $("btn-continue-current");
+        if (doneCount >= 30) {
+          openBtn.textContent = "REVIEW DAY 30";
+        } else {
+          openBtn.textContent = "OPEN DAY " + state.unlockedDay;
+        }
+
+        $("btn-open-cert").style.display = doneCount >= 30 ? "inline-flex" : "none";
+        $("dash-notice").classList.remove("show");
+        $("reset-confirm").classList.remove("show");
+
+        var container = $("curriculum-grid");
+        container.innerHTML = "";
+
+        var weeks = [
+          { num: 1, label: "Week 1 — Python Basics & Logic (Days 1–7)" },
+          { num: 2, label: "Week 2 — Loops, Lists & Functions (Days 8–14)" },
+          { num: 3, label: "Week 3 — Files, Errors & 2D Game Foundations (Days 15–21)" },
+          { num: 4, label: "Week 4 — 2D Mario-Style, 3D Concepts & Final Showcase (Days 22–30)" }
+        ];
+
+        weeks.forEach(function (wk) {
+          var block = document.createElement("div");
+          block.className = "week-block";
+
+          var heading = document.createElement("div");
+          heading.className = "week-title";
+          heading.textContent = wk.label;
+          block.appendChild(heading);
+
+          var grid = document.createElement("div");
+          grid.className = "day-grid";
+
+          COURSE_DAYS.filter(function (d) { return d.week === wk.num; }).forEach(function (lesson) {
+            var isDone = state.completedDays.indexOf(lesson.day) !== -1;
+            var isUnlocked = lesson.day <= state.unlockedDay || isDone;
+            var isCurrent = !isDone && lesson.day === state.unlockedDay;
+
+            var card = document.createElement("button");
+            card.type = "button";
+            card.className = "day-card";
+            if (isDone) card.classList.add("completed");
+            else if (isCurrent) card.classList.add("current");
+            else if (!isUnlocked) card.classList.add("locked");
+
+            var top = document.createElement("div");
+            top.className = "day-card-top";
+            var dayNum = document.createElement("span");
+            dayNum.textContent = "DAY " + lesson.day;
+            var status = document.createElement("span");
+            status.textContent = isDone ? "DONE" : (isCurrent ? "NOW" : "LOCKED");
+            top.appendChild(dayNum);
+            top.appendChild(status);
+
+            var title = document.createElement("div");
+            title.className = "day-card-title";
+            title.textContent = lesson.title;
+
+            var foot = document.createElement("div");
+            foot.className = "day-card-foot";
+            foot.textContent = lesson.isGame ? "30 MIN • .PY DOWNLOAD" : "30 MIN • LIVE PYTHON";
+
+            card.appendChild(top);
+            card.appendChild(title);
+            card.appendChild(foot);
+
+            card.addEventListener("click", function () {
+              if (!isUnlocked) {
+                showDashNotice("Day " + lesson.day + " is locked. Complete Day " + state.unlockedDay + " first to unlock it.");
+                return;
+              }
+              openLesson(lesson.day);
+            });
+
+            grid.appendChild(card);
+          });
+
+          block.appendChild(grid);
+          container.appendChild(block);
+        });
+      }
+
+      $("btn-continue-current").addEventListener("click", function () {
+        openLesson(state.unlockedDay);
+      });
+
+      $("btn-open-cert").addEventListener("click", function () {
+        showCertificate();
+      });
+
+      $("btn-reset-ask").addEventListener("click", function () {
+        $("reset-confirm").classList.add("show");
+      });
+
+      $("btn-reset-no").addEventListener("click", function () {
+        $("reset-confirm").classList.remove("show");
+      });
+
+      $("btn-reset-yes").addEventListener("click", function () {
+        stopTimer();
+        state = defaultState();
+        saveState();
+        $("input-name").value = "";
+        $("input-age").value = "";
+        showScreen("start");
+      });
+
+      function getLesson(dayNum) {
+        for (var i = 0; i < COURSE_DAYS.length; i++) {
+          if (COURSE_DAYS[i].day === dayNum) return COURSE_DAYS[i];
+        }
+        return COURSE_DAYS[0];
+      }
+
+      function setStep(step) {
+        currentStep = step;
+        ["intro", "code", "challenge"].forEach(function (s) {
+          $("tab-" + s).classList.toggle("active", s === step);
+          $("panel-" + s).classList.toggle("active", s === step);
+        });
+        window.scrollTo(0, 0);
+      }
+
+      function openLesson(dayNum) {
+        currentLessonDay = dayNum;
+        var lesson = getLesson(dayNum);
+
+        $("lesson-kicker").textContent = "WEEK " + lesson.week + " — DAY " + lesson.day + " OF 30";
+        $("lesson-title").textContent = lesson.title;
+
+        $("intro-meta").textContent = lesson.weekTitle.toUpperCase() + " • 30 MINUTES";
+        $("intro-heading").textContent = "Day " + lesson.day + ": " + lesson.title;
+        var linesWrap = $("intro-lines");
+        linesWrap.innerHTML = "";
+        lesson.intro.forEach(function (rawLine) {
+          var div = document.createElement("div");
+          if (rawLine === "") {
+            div.className = "concept-line spacer";
+          } else if (rawLine.indexOf("## ") === 0) {
+            div.className = "concept-line heading";
+            div.textContent = rawLine.slice(3);
+          } else {
+            div.className = "concept-line";
+            div.textContent = rawLine;
+          }
+          linesWrap.appendChild(div);
+        });
+
+        $("cs-topic").textContent = lesson.topic;
+        $("cs-mode").textContent = lesson.isGame ? "DOWNLOAD .PY + LOGIC PREVIEW" : "REAL PYTHON (PYODIDE)";
+        $("left-pane-label").textContent = lesson.isGame ? "Full Ready-to-Run Code (.py)" : "Example Code";
+        $("right-pane-label").textContent = lesson.isGame ? "Browser Logic Simulator" : "Practice & Output";
+        $("example-code").textContent = lesson.exampleCode;
+        $("btn-copy-code").textContent = "COPY";
+
+        var dlBtn = $("btn-download-py");
+        var desktopNote = $("desktop-note");
+        if (lesson.isGame && lesson.filename) {
+          dlBtn.style.display = "inline-flex";
+          desktopNote.style.display = "block";
+          desktopNote.innerHTML = "<strong>Run on your computer:</strong> " + (lesson.desktopNote || ("Run <code>python " + lesson.filename + "</code>"));
+        } else {
+          dlBtn.style.display = "none";
+          desktopNote.style.display = "none";
+        }
+
+        $("practice-instructions").textContent = lesson.practicePrompt;
+        var saved = state.savedCode[String(lesson.day)];
+        $("code-editor").value = (typeof saved === "string" && saved.length > 0) ? saved : lesson.starterCode;
+
+        var simWrap = $("input-sim-wrap");
+        if (lesson.usesInput) {
+          simWrap.style.display = "block";
+          $("sim-inputs").value = lesson.defaultInputs || "";
+        } else {
+          simWrap.style.display = "none";
+          $("sim-inputs").value = "";
+        }
+
+        var outBox = $("output-box");
+        outBox.classList.remove("is-error");
+        outBox.textContent = "Output will appear here when you click RUN / CHECK.";
+        $("check-banner").classList.remove("show");
+        $("check-banner").textContent = "";
+
+        $("challenge-heading").textContent = "Day " + lesson.day + " Challenge";
+        $("challenge-task").textContent = lesson.task;
+        renderQuiz(lesson);
+
+        var completeBtn = $("btn-complete-day");
+        if (lesson.day === 30) {
+          completeBtn.textContent = "FINISH COURSE & GET CERTIFICATE";
+        } else if (state.completedDays.indexOf(lesson.day) !== -1) {
+          completeBtn.textContent = "NEXT DAY (DAY " + (lesson.day + 1) + ")";
+        } else {
+          completeBtn.textContent = "MARK DAY COMPLETE & NEXT DAY";
+        }
+
+        setStep("intro");
+        showScreen("lesson");
+      }
+
+      function renderQuiz(lesson) {
+        $("quiz-question").textContent = "Quick Quiz: " + lesson.quiz.question;
+        var optsWrap = $("quiz-options");
+        var fb = $("quiz-feedback");
+        optsWrap.innerHTML = "";
+        fb.classList.remove("show", "correct", "wrong");
+        fb.textContent = "";
+
+        var alreadySolved = Boolean(state.quizSolved[String(lesson.day)]);
+
+        lesson.quiz.options.forEach(function (optText, idx) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-option";
+          btn.textContent = String.fromCharCode(65 + idx) + ") " + optText;
+
+          if (alreadySolved && idx === lesson.quiz.answer) {
+            btn.classList.add("selected-correct");
+          }
+
+          btn.addEventListener("click", function () {
+            var allBtns = optsWrap.querySelectorAll(".quiz-option");
+            allBtns.forEach(function (b) {
+              b.classList.remove("selected-correct", "selected-wrong");
+            });
+
+            if (idx === lesson.quiz.answer) {
+              btn.classList.add("selected-correct");
+              fb.className = "quiz-feedback show correct";
+              fb.textContent = "CORRECT! " + lesson.quiz.explanation;
+              state.quizSolved[String(lesson.day)] = true;
+              saveState();
+            } else {
+              btn.classList.add("selected-wrong");
+              fb.className = "quiz-feedback show wrong";
+              fb.textContent = "Not quite — try another answer!";
+            }
+          });
+
+          optsWrap.appendChild(btn);
+        });
+
+        if (alreadySolved) {
+          fb.className = "quiz-feedback show correct";
+          fb.textContent = "CORRECT! " + lesson.quiz.explanation;
+        }
+      }
+
+      $("tab-intro").addEventListener("click", function () { setStep("intro"); });
+      $("tab-code").addEventListener("click", function () { setStep("code"); });
+      $("tab-challenge").addEventListener("click", function () { setStep("challenge"); });
+
+      $("btn-intro-continue").addEventListener("click", function () { setStep("code"); });
+      $("btn-code-back").addEventListener("click", function () { setStep("intro"); });
+      $("btn-code-next").addEventListener("click", function () { setStep("challenge"); });
+      $("btn-challenge-back").addEventListener("click", function () { setStep("code"); });
+
+      $("btn-back-dash").addEventListener("click", function () {
+        renderDashboard();
+        showScreen("dashboard");
+      });
+
+      $("code-editor").addEventListener("input", function () {
+        state.savedCode[String(currentLessonDay)] = $("code-editor").value;
+        saveState();
+      });
+
+      $("code-editor").addEventListener("keydown", function (e) {
+        if (e.key === "Tab") {
+          e.preventDefault();
+          var el = e.target;
+          var start = el.selectionStart;
+          var end = el.selectionEnd;
+          el.value = el.value.substring(0, start) + "    " + el.value.substring(end);
+          el.selectionStart = el.selectionEnd = start + 4;
+          state.savedCode[String(currentLessonDay)] = el.value;
+          saveState();
+        }
+      });
+
+      $("btn-reset-code").addEventListener("click", function () {
+        var lesson = getLesson(currentLessonDay);
+        $("code-editor").value = lesson.starterCode;
+        delete state.savedCode[String(currentLessonDay)];
+        saveState();
+        $("check-banner").classList.remove("show");
+      });
+
+      $("btn-copy-code").addEventListener("click", function () {
+        var text = $("example-code").textContent;
+        var btn = $("btn-copy-code");
+
+        function markCopied() {
+          btn.textContent = "COPIED!";
+          setTimeout(function () {
+            btn.textContent = "COPY";
+          }, 1400);
+        }
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(markCopied).catch(function () {
+            fallbackCopy(text, markCopied);
+          });
+        } else {
+          fallbackCopy(text, markCopied);
+        }
+      });
+
+      function fallbackCopy(text, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand("copy");
+        } catch (err) {
+        }
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      $("btn-download-py").addEventListener("click", function () {
+        var lesson = getLesson(currentLessonDay);
+        var filename = lesson.filename || ("day" + lesson.day + "_python.py");
+        var blob = new Blob([lesson.exampleCode], { type: "text/x-python;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      });
+
+      $("btn-complete-day").addEventListener("click", function () {
+        var day = currentLessonDay;
+        if (state.completedDays.indexOf(day) === -1) {
+          state.completedDays.push(day);
+          state.completedDays.sort(function (a, b) { return a - b; });
+
+          var today = todayISO();
+          if (state.lastCompletedDate === yesterdayISO()) {
+            state.streak = (state.streak || 0) + 1;
+          } else if (state.lastCompletedDate !== today) {
+            state.streak = 1;
+          }
+          state.lastCompletedDate = today;
+        }
+
+        if (day < 30 && state.unlockedDay < day + 1) {
+          state.unlockedDay = day + 1;
+        }
+
+        if (day === 30) {
+          if (!state.completionDate) {
+            state.completionDate = todayISO();
+          }
+          saveState();
+          showCertificate();
+          return;
+        }
+
+        saveState();
+        openLesson(day + 1);
+      });
+
+      function showCertificate() {
+        var user = state.name || "Python Graduate";
+        $("cert-user-name").textContent = user;
+        var agePart = state.age ? " • Age " + state.age : "";
+        $("cert-details").textContent = "30 / 30 Days Completed • 15 Hours of Python" + agePart;
+        $("cert-date").textContent = "Completed on: " + (state.completionDate || todayISO());
+        showScreen("certificate");
+      }
+
+      $("btn-print-cert").addEventListener("click", function () {
+        window.print();
+      });
+
+      $("btn-cert-dash").addEventListener("click", function () {
+        renderDashboard();
+        showScreen("dashboard");
+      });
+
+      var pyodideInstance = null;
+      var pyodideLoadingPromise = null;
+
+      function ensurePyodide() {
+        if (pyodideInstance) return Promise.resolve(pyodideInstance);
+        if (pyodideLoadingPromise) return pyodideLoadingPromise;
+
+        $("engine-status").textContent = "LOADING PYTHON ENGINE...";
+
+        pyodideLoadingPromise = new Promise(function (resolve, reject) {
+          function tryInit(attemptsLeft) {
+            if (typeof window.loadPyodide === "function") {
+              window.loadPyodide({
+                indexURL: "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/"
+              }).then(function (py) {
+                pyodideInstance = py;
+                $("engine-status").textContent = "PYTHON 3 ENGINE: READY";
+                resolve(py);
+              }).catch(function (err) {
+                pyodideLoadingPromise = null;
+                $("engine-status").textContent = "PYTHON ENGINE: FAILED TO LOAD";
+                reject(err);
+              });
+            } else if (attemptsLeft > 0) {
+              setTimeout(function () { tryInit(attemptsLeft - 1); }, 250);
+            } else {
+              pyodideLoadingPromise = null;
+              $("engine-status").textContent = "PYTHON ENGINE: OFFLINE";
+              reject(new Error("Pyodide CDN could not be loaded. Check your internet connection and try again."));
+            }
+          }
+          tryInit(32);
+        });
+
+        return pyodideLoadingPromise;
+      }
+
+      function evaluateCheck(lesson, outputText, hadError) {
+        var banner = $("check-banner");
+        if (hadError) {
+          banner.textContent = "CHECK: Fix the Python error above, then click RUN / CHECK again.";
+          banner.classList.add("show");
+          return;
+        }
+        var chk = lesson.expectedCheck;
+        if (!chk) {
+          banner.classList.remove("show");
+          return;
+        }
+        var lower = outputText.toLowerCase();
+        var passed = false;
+
+        if (chk.type === "stdoutIncludesAny") {
+          passed = chk.values.some(function (v) { return lower.indexOf(v.toLowerCase()) !== -1; });
+        } else if (chk.type === "stdoutMinLines") {
+          var lines = outputText.trim().split("\n").filter(function (l) { return l.trim().length > 0; });
+          passed = lines.length >= chk.count;
+        }
+
+        if (passed) {
+          banner.textContent = "CHECK PASSED! Great job — head to Step C when you're ready.";
+        } else {
+          banner.textContent = "TIP: " + chk.hint;
+        }
+        banner.classList.add("show");
+      }
+
+      $("btn-run-code").addEventListener("click", function () {
+        var lesson = getLesson(currentLessonDay);
+        var code = $("code-editor").value;
+        var rawInputs = $("sim-inputs").value;
+        var inputLines = rawInputs.length > 0 ? rawInputs.split(/\r?\n/) : [];
+        var outBox = $("output-box");
+        var runBtn = $("btn-run-code");
+        var checkBanner = $("check-banner");
+
+        runBtn.disabled = true;
+        outBox.classList.remove("is-error");
+        checkBanner.classList.remove("show");
+
+        if (!pyodideInstance) {
+          outBox.textContent = "Loading Python 3 engine (first run only, please wait a few seconds)...";
+        } else {
+          outBox.textContent = "Running Python...";
+        }
+
+        ensurePyodide().then(function (py) {
+          var wrapper = [
+            "import sys, io, json, builtins, traceback",
+            "_py30_inputs = json.loads(" + JSON.stringify(JSON.stringify(inputLines)) + ")",
+            "_py30_code = json.loads(" + JSON.stringify(JSON.stringify(code)) + ")",
+            "_py30_idx = 0",
+            "_py30_out = io.StringIO()",
+            "_py30_orig_stdout = sys.stdout",
+            "_py30_orig_stderr = sys.stderr",
+            "_py30_orig_input = builtins.input",
+            "def _py30_input(prompt=''):",
+            "    global _py30_idx",
+            "    if prompt:",
+            "        _py30_out.write(str(prompt))",
+            "    if _py30_idx < len(_py30_inputs):",
+            "        _v = str(_py30_inputs[_py30_idx])",
+            "        _py30_idx += 1",
+            "        _py30_out.write(_v + '\\n')",
+            "        return _v",
+            "    _py30_out.write('\\n')",
+            "    return ''",
+            "sys.stdout = _py30_out",
+            "sys.stderr = _py30_out",
+            "builtins.input = _py30_input",
+            "_py30_err = ''",
+            "try:",
+            "    _ns = {'__name__': '__main__'}",
+            "    exec(compile(_py30_code, '<practice.py>', 'exec'), _ns)",
+            "except Exception as _e:",
+            "    _tb = traceback.extract_tb(_e.__traceback__)",
+            "    _user_tb = [f for f in _tb if f.filename == '<practice.py>']",
+            "    _lines = []",
+            "    for _f in _user_tb:",
+            "        _lines.append(f'Line {_f.lineno}: {_f.line}')",
+            "    _lines.append(f'{type(_e).__name__}: {_e}')",
+            "    _py30_err = '\\n'.join(_lines)",
+            "finally:",
+            "    sys.stdout = _py30_orig_stdout",
+            "    sys.stderr = _py30_orig_stderr",
+            "    builtins.input = _py30_orig_input",
+            "json.dumps({'out': _py30_out.getvalue(), 'err': _py30_err})"
+          ].join("\n");
+
+          return py.runPythonAsync(wrapper);
+        }).then(function (resultJson) {
+          var res = JSON.parse(resultJson);
+          var outText = res.out || "";
+          var errText = res.err || "";
+
+          if (errText) {
+            outBox.classList.add("is-error");
+            outBox.textContent = (outText ? outText + "\n" : "") + errText;
+            evaluateCheck(lesson, outText, true);
+          } else {
+            outBox.classList.remove("is-error");
+            outBox.textContent = outText || "(Program finished with no printed output.)";
+            evaluateCheck(lesson, outText, false);
+          }
+        }).catch(function (err) {
+          outBox.classList.add("is-error");
+          outBox.textContent = String(err && err.message ? err.message : err);
+          evaluateCheck(lesson, "", true);
+        }).finally(function () {
+          runBtn.disabled = false;
+        });
+      });
+
+      if (state.onboarded && state.name) {
+        fillPersonalizedText();
+        renderDashboard();
+        showScreen("dashboard");
+      } else if (state.name && state.age) {
+        $("input-name").value = state.name;
+        $("input-age").value = state.age;
+        fillPersonalizedText();
+        showScreen("ready");
+      } else {
+        showScreen("start");
+      }
+    })();
+  </script>
+</body>
+</html>
